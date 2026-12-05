@@ -1,18 +1,26 @@
 {
   "id": "/",
-  "name": "mizy · 项目目录",
+  "name": "mizy · 个人主页",
   "short_name": "mizy",
-  "description": "mizy 的应用、图形工具和开源项目。",
+  "description": "mizy 的个人主页、代表性作品和项目目录。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
   "background_color": "#0e1218",
   "theme_color": "#0e1218",
-  "categories": ["developer", "productivity", "utilities"],
+  "categories": [
+    "developer",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/assets/icons/icon-192.png",
@@ -38,7 +46,12 @@
       "name": "3D 打印模型",
       "short_name": "3D 打印",
       "url": "/mz-3d-print/",
-      "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

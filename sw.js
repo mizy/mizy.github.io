@@ -1,7 +1,7 @@
 'use strict';
 
 // Cache version. Bump this string whenever shell files or the offline page change.
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v5';
 const SHELL_CACHE = `mizy-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 
@@ -17,7 +17,12 @@ const SHELL_URLS = [
   '/assets/pwa.js',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
-  '/assets/thumbnails/mz-3d-print.webp'
+  '/assets/thumbnails/mz-3d-print.webp',
+  '/assets/thumbnails/mz-3d-viewer.webp',
+  '/assets/thumbnails/sim-sketch.webp',
+  '/assets/thumbnails/badminton-web.webp',
+  '/assets/thumbnails/mz-guitar-tabs-collect.webp',
+  '/assets/thumbnails/pillbox.webp'
 ];
 
 const DOWNLOAD_EXTENSIONS = ['.3mf', '.stl', '.step', '.stp'];
@@ -50,14 +55,19 @@ self.addEventListener('fetch', (event) => {
 
 async function precache() {
   const cache = await caches.open(SHELL_CACHE);
-  await cache.addAll(SHELL_URLS);
+  // Do not carry an old HTTP-cached shell into the new offline release.
+  await cache.addAll(SHELL_URLS.map((url) => new Request(url, { cache: 'reload' })));
   await self.skipWaiting();
 }
 
 async function deleteStaleCaches() {
   const keep = new Set([SHELL_CACHE, RUNTIME_CACHE]);
   const names = await caches.keys();
-  await Promise.all(names.filter((name) => !keep.has(name)).map((name) => caches.delete(name)));
+  // Other Pages projects on this origin have their own scoped workers.
+  // Releasing the homepage must not erase those apps' offline data.
+  const ourStaleCaches = names.filter((name) =>
+    /^mizy-(shell|runtime)-/.test(name) && !keep.has(name));
+  await Promise.all(ourStaleCaches.map((name) => caches.delete(name)));
   await self.clients.claim();
 }
 
