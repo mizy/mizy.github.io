@@ -1,7 +1,7 @@
 'use strict';
 
 // Cache version. Bump this string whenever shell files or the offline page change.
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const SHELL_CACHE = `mizy-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 
@@ -12,6 +12,9 @@ const SHELL_URLS = [
   '/offline.html',
   '/manifest.json',
   '/assets/home.css',
+  '/assets/avatar-guide.css',
+  '/assets/avatar-guide.js',
+  '/assets/avatar/guide.webp',
   '/assets/home.js',
   '/assets/projects.js',
   '/assets/pwa.js',
@@ -25,7 +28,7 @@ const SHELL_URLS = [
   '/assets/thumbnails/pillbox.webp'
 ];
 
-const DOWNLOAD_EXTENSIONS = ['.3mf', '.stl', '.step', '.stp'];
+const DOWNLOAD_EXTENSIONS = ['.3mf', '.stl', '.step', '.stp', '.glb'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(precache());
@@ -123,6 +126,7 @@ function isDownload(pathname) {
 }
 
 function isShellAsset(pathname) {
+  if (pathname.startsWith('/assets/avatar/vendor/')) return false;
   if (pathname.startsWith('/assets/')) return true;
   return pathname === '/manifest.json';
 }

@@ -45,3 +45,11 @@ Historical descriptions were checked against the public mizy profile README hist
 - **推送即发布**：`.github/workflows/deploy.yml` 在 push 到 `main` 后跑自检、把公开文件（`index.html`、`manifest.json`、`sw.js`、`offline.html`、`assets/`）拷进 `_site`，再用 Pages 的 Actions 发布。`tools/` 只放自检脚本，**不属于线上内容**，不会被打包。
 - **发布前自检**：同一个 workflow 先跑 `node tools/check-site.mjs`（首页本地引用、应用缩略图、manifest 图标、Service Worker 预缓存清单），任一项对不上就停下，不会发坏页面。
 - **3D 打印档案不在这里发布**：`/mz-3d-print/` 由 `mizy/mz-3d-print` 仓库自己的 `.github/workflows/deploy.yml` 发布到同一个 Pages 路径。那个仓库 push 即上线，索引页由 `node tools/build-site.mjs` 从 `models/*/MODEL.json` 生成，`node tools/check-site.mjs` 在发布前校验链接、manifest 和 SW。本仓库只保留一张首页缩略图（`assets/thumbnails/mz-3d-print.webp`）。
+
+## 首页数字人
+
+右下角默认显示，首屏加载完成后按需加载公开的 3D 形象，并打一次招呼。主网站和项目导航不等 3D 就能使用；可最小化，低流量、减少动态或没有可用显卡时使用静态头像。几个主题按钮和短问句只查主页的公开项目目录，不请求问答 API、不存问题。仅访客主动点「朗读」并且浏览器有本机中文语音时发声；不使用或发布真人音频。
+
+头像播放模块使用 Three.js 0.187.0 与 Draco 解码，不影响页面已有的 3D Viewer 应用入口。依赖含许可证，使用 `python3 tools/copy-avatar-runtime.py /path/to/node_modules/three` 固定更新；`guide.glb` 为当前造型的独立网页导出，不含语音、原始参考或 Blender 文件。响应图片及向导 UI 可以离线，重模型不进预缓存。
+
+测试：启动静态服务器后，运行 `SITE_URL=http://127.0.0.1:8771/ node tools/check-avatar.cjs`（需 Playwright；可用 `PLAYWRIGHT_PATH` 和 `CHROME_PATH` 指向既有安装）。覆盖默认 3D 打招呼、项目按钮、短问答、折叠、移动布局、主页搜索、离线及减少动态。

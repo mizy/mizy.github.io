@@ -1,0 +1,46 @@
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROME_PATH || undefined,headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+  const url=process.env.SITE_URL||'http://127.0.0.1:8771/';
+  const d=await b.newPage({viewport:{width:1365,height:900}});
+  const failures=[];d.on('pageerror',e=>failures.push(e.message));d.on('requestfailed',r=>console.log('failed',r.url(),r.failure()?.errorText));
+  d.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,300));});
+  await d.goto(url);
+  const g=d.locator('#avatar-guide');
+  await g.waitFor({state:'visible'});
+  await d.waitForFunction(()=>!!document.querySelector('#avatar-guide').dataset.avatarReady,{},{timeout:30000});
+  assert.equal(await g.getAttribute('data-avatar-ready'),'yes');
+  await d.waitForFunction(()=>Number(document.querySelector('#avatar-canvas').dataset.actorProgress)>.35);
+  if(process.env.CAPTURE_DIR)await g.screenshot({path:process.env.CAPTURE_DIR+'/guide-playing.png'});
+  await d.locator('[data-avatar-topic="print"]').click();
+  assert.equal(await d.locator('#avatar-answer-link').getAttribute('href'),'/mz-3d-print/');
+  await d.locator('#avatar-guide summary').click();
+  await d.locator('#avatar-question').fill('怎么打开 STEP？');await d.locator('#avatar-question').press('Enter');
+  assert.equal(await d.locator('#avatar-answer-link').getAttribute('href'),'/mz-3d-viewer/');
+  await d.locator('#avatar-question').fill('<script>alert(1)</script>');await d.locator('#avatar-question').press('Enter');
+  assert.equal(await d.locator('#avatar-answer-link').getAttribute('href'),'#projects');
+  await d.keyboard.press('Escape'); assert.ok(await d.locator('#avatar-body').isHidden());
+  await d.locator('#avatar-toggle').click();assert.ok(await d.locator('#avatar-body').isVisible());
+  await d.locator('#search').fill('SimSketch');await d.waitForFunction(()=>document.querySelectorAll('#app-grid article:not([hidden])').length===1);
+  await d.setViewportSize({width:390,height:844});
+  assert.equal(await d.evaluate(()=>document.documentElement.scrollWidth),390);
+  if(process.env.CAPTURE_DIR)await d.screenshot({path:process.env.CAPTURE_DIR+'/guide-mobile.png'});
+  await d.evaluate(()=>navigator.serviceWorker.ready);
+  await d.reload();
+  await d.locator('#avatar-guide').waitFor({state:'visible'});
+  await d.context().setOffline(true);
+  await d.reload();
+  await d.locator('[data-avatar-topic="sketch"]').click();
+  assert.equal(await d.locator('#avatar-answer-link').getAttribute('href'),'/sim-sketch/');
+  await d.context().setOffline(false);
+  const reduced=await b.newPage({reducedMotion:'reduce'});
+  const modelRequests=[];reduced.on('request',r=>{if(r.url().endsWith('.glb'))modelRequests.push(r.url())});
+  await reduced.goto(url);await reduced.locator('#avatar-guide').waitFor({state:'visible'});
+  await reduced.locator('[data-avatar-topic="viewer"]').click();
+  assert.equal(await reduced.locator('#avatar-answer-link').getAttribute('href'),'/mz-3d-viewer/');
+  assert.deepEqual(modelRequests,[]);assert.deepEqual(failures,[]);
+  console.log('Default avatar, motion, links, safe text fallback, Escape, mobile, offline, reduced motion and existing search passed.');
+ }finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1);});
