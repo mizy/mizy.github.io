@@ -1,7 +1,7 @@
 'use strict';
 
 // Cache version. Bump this string whenever shell files or the offline page change.
-const CACHE_VERSION = 'v10';
+const CACHE_VERSION = 'v11';
 const SHELL_CACHE = `mizy-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 

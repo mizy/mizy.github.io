@@ -11,7 +11,12 @@
   const lines = [
     {text:'想看 3D？首页的查看器可以直接打开 STEP。', motion:'present'},
     {text:'下面有些打印作品，从草图到实物都能看到。', motion:'nod'},
-    {text:'逛累了，吉他谱库里可以挑首歌。', motion:'cheer'}
+    {text:'逛累了，吉他谱库里可以挑首歌。', motion:'cheer'},
+    {text:'嘿！', motion:'hop'},
+    {text:'先伸个懒腰。', motion:'stretch'},
+    {text:'让我想想，还有什么有意思的。', motion:'think'},
+    {text:'看，这里都是我想分享的作品。', motion:'openArms'},
+    {text:'谢谢你来逛。', motion:'bow'}
   ];
   let actor, loading, mode, hideTimer, hoverTimer, started = false;
   let next = 0, press = null, moved = false;

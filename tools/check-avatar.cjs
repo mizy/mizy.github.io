@@ -54,6 +54,12 @@ const assert = require('node:assert/strict');
     await d.waitForFunction(() => document.querySelector('#avatar-reply').textContent === '', {}, {timeout:8000});
     await d.waitForFunction(() => ['blink','glance','stretch','breathe'].includes(document.querySelector('#avatar-canvas').dataset.motion));
     assert.equal(await reply.textContent(),'');
+    for (const [kind, caption] of [['cheer','吉他谱库'],['hop','嘿'],['stretch','伸个懒腰'],['think','让我想想'],['openArms','想分享'],['bow','谢谢你来']]) {
+      await trigger.click();
+      await waitLine(d,caption);
+      await d.waitForFunction(k => document.querySelector('#avatar-canvas').dataset.motion === k, kind);
+      if(kind==='hop') await attr(d,'lift',.45);
+    }
     await d.locator('#search').fill('SimSketch');
     await d.waitForFunction(() => document.querySelectorAll('#app-grid article:not([hidden])').length === 1);
     await d.evaluate(() => navigator.serviceWorker.ready);
@@ -109,6 +115,6 @@ const assert = require('node:assert/strict');
     await attr(retry,'mouth',.1);
     assert.equal(attempts,2);
     assert.deepEqual(failures,[]);
-    console.log('3D intro, mouse hover and click, mouth/blink/smile, no panel, no click on drag, keyboard, bubble expiry, touch, offline, reduced motion, slow loading, retry, autonomous movement, head tracking, and homepage search passed.');
+    console.log('3D intro, mouse hover and click, mouth/blink/smile, no panel, no click on drag, keyboard, bubble expiry, touch, offline, reduced motion, slow loading, retry, autonomous movement, head tracking, six additional poses, and homepage search passed.');
   } finally { await b.close(); }
 })().catch(e => {console.error(e);process.exit(1);});
