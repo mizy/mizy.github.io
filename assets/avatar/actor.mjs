@@ -56,22 +56,38 @@ export async function mountActor(canvas, modelBuffer){
   const e=j.Head.rotation.clone(), q=j.Head.quaternion.clone();
   const set=(n,x,y,z)=>j[n].quaternion.copy(rest[n]).multiply(q.setFromEuler(e.set(rad(x),rad(y),rad(z),'XYZ')));
   if(!face.some(o=>o.morphTargetDictionary.blink!==undefined)||!face.some(o=>o.morphTargetDictionary.smile!==undefined))throw new Error('Missing expressions');
-  let raf=0, start=0, length=3.2, paused=false, previous=0, idle=0, motion="greet";
+  const durations={greet:3.2, notice:1.25, present:2.5, nod:2.35, cheer:2.65, settle:.78,
+                   blink:.34, glance:3.2, stretch:3.7, breathe:3.4};
+  const social=new Set(['greet','present','nod','cheer']);
+  const autonomous=['blink','glance','stretch','blink','breathe'];
+  let raf=0, idle=0, previous=0, paused=false, action=null, drag=false;
+  let idleIndex=0, gazeX=0, gazeY=0, targetX=0, targetY=0, dragBlend=0;
   const blinkCurve=(t,offset)=>envelope(t,offset,offset+.075,offset+.106,offset+.225);
-  function pose(t,idleBlink=0){
-   const greeting=envelope(t,.03,.54,length*.58,length);
-   const speaking=motion==='greet'?greeting:0;
-   const wave=Math.sin(t*7.1)*speaking;
-   const nod=envelope(t,.09,.34,.41,.82)-.45*envelope(t,1.52,1.82,1.91,2.23);
-   set('Chest',-1.4*greeting,2.6*greeting,-2*greeting);
-   set('Head',5.3*nod,-4.1*greeting,4.2*greeting);
-   set('UpperArmR',-16*speaking,0,-12*speaking);
-   set('ForearmR',-39*speaking,0,-11*speaking+6*wave);
-   set('HandR',-5*speaking,-10*speaking+12*wave,0);
-   const voiced=t<length-.1 && t>.13 && !(t>1.16&&t<1.37);
-   const open=voiced?speaking*(.16+.54*Math.pow(.5+.5*Math.sin(t*19),2)):0;
-   const blink=Math.max(idleBlink,blinkCurve(t,.44),blinkCurve(t,1.75));
-   const smile=Math.min(1,.32+greeting*.66)*(1-.6*open);
+  const wavePose={greet:1,present:.63,nod:.19,cheer:.85,stretch:.28};
+  function pose(kind,t,length){
+   const active=kind!=='rest';
+   const force=active?envelope(t,.015,Math.min(.58,length*.23),length*.64,length):0;
+   const speaking=social.has(kind);
+   const lift=(wavePose[kind]??0)*force;
+   const wave=(kind==='greet'||kind==='cheer') ? Math.sin(t*(kind==='cheer'?8:6.5))*lift:0;
+   const weight=kind==='stretch'||kind==='breathe'?Math.sin(Math.PI*clamp(t/length))**2:0;
+   const seek=kind==='glance'?(Math.sin(t*2.2-.7)*.65+.25)*force:0;
+   const nod=(kind==='nod'||kind==='greet'||kind==='notice'||kind==='settle')
+     ? envelope(t,.025,length*.22,length*.32,length*.70)
+         +(kind==='nod'?.6*envelope(t,length*.43,length*.56,length*.64,length*.87):0)
+     : 0;
+   const bright=(speaking||kind==='notice'||kind==='settle')?force:0;
+   set('Chest',-1.5*bright-3.5*weight+2*dragBlend,
+     1.7*gazeX-2.3*seek+4*force*(kind==='present'),-2.0*bright+5*dragBlend*gazeX+1.5*seek);
+   set('Head',5.8*nod-6*gazeY-2.5*weight,13*gazeX-17*seek-5*force*(kind==='present'),
+     -2.8*gazeX+4.4*bright+6.3*force*(kind==='cheer')+3*seek);
+   set('UpperArmR',-19*lift-8*weight,0,-16*lift-4*dragBlend);
+   set('ForearmR',-36*lift-8*weight,0,-10*lift+8*wave-7*force*(kind==='present'));
+   set('HandR',-6*lift,-9*lift+13*wave,0);
+   const voiced=speaking && t<length-.23 && t>.12 && !(t>length*.43&&t<length*.53);
+   const open=voiced?force*(.12+.52*Math.pow(.5+.5*Math.sin(t*19),2)):0;
+   const blink=kind==='blink'?blinkCurve(t,.04):active?Math.max(blinkCurve(t,length*.21),blinkCurve(t,length*.66)):0;
+   const smile=Math.min(1,.32+bright*.64+weight*.14+Math.hypot(gazeX,gazeY)*.11)*(1-.6*open);
    for(const o of face){
     const blinkIdx=o.morphTargetDictionary.blink;
     if(blinkIdx!==undefined){o.morphTargetInfluences[blinkIdx]=blink;o.visible=blink>(o.name.startsWith('EyeCrease')?.72:.025);}
@@ -79,40 +95,62 @@ export async function mountActor(canvas, modelBuffer){
     const i=o.morphTargetDictionary.aa;if(i!==undefined)o.morphTargetInfluences[i]=open;
     if(o.name.includes('InnerMouth')||o.parent?.name.includes('InnerMouth'))o.visible=open>.035;
    }
+   canvas.dataset.motion=drag?'drag':kind;
+   canvas.dataset.gazeX=gazeX.toFixed(3);
+   canvas.dataset.orbit=controls.getAzimuthalAngle().toFixed(3);
    canvas.dataset.actorProgress=t.toFixed(2);
    canvas.dataset.blink=blink.toFixed(2);canvas.dataset.smile=smile.toFixed(2);canvas.dataset.mouth=open.toFixed(2);
    draw();
   }
+  function request(){
+   if(!raf&&!paused){previous=0;raf=requestAnimationFrame(tick);}
+  }
   function tick(ts){
-   raf=0;if(paused)return;const t=(ts-start)*.001;
-   if(t>=length){pose(0);scheduleIdle();return;}
-   if(ts-previous>=30){pose(t);previous=ts;}
-   raf=requestAnimationFrame(tick);
+   raf=0;if(paused)return;
+   const dt=previous?Math.min(60,ts-previous):33;
+   if(previous&&dt<29){raf=requestAnimationFrame(tick);return;}
+   previous=ts;
+   const damping=1-Math.exp(-dt/105);
+   gazeX+=(targetX-gazeX)*damping;gazeY+=(targetY-gazeY)*damping;
+   dragBlend+=((drag?1:0)-dragBlend)*damping;
+   const t=action?Math.max(0,(ts-action.start)*.001):0;
+   if(action&&t>=action.length){action=null;scheduleIdle();}
+   pose(action?.kind??'rest',action?t:0,action?.length??1);
+   if(action||Math.abs(targetX-gazeX)+Math.abs(targetY-gazeY)+Math.abs((drag?1:0)-dragBlend)>.012){
+    raf=requestAnimationFrame(tick);
+   }
   }
   function scheduleIdle(){
-   clearTimeout(idle);if(paused)return;
+   clearTimeout(idle);if(paused||drag)return;
    idle=setTimeout(()=>{
-    if(paused||raf)return;
-    const base=performance.now();
-    const animate=time=>{
-     raf=0;if(paused)return;
-     const seconds=(time-base)*.001;
-     if(seconds>.25){pose(0);scheduleIdle();return;}
-     pose(0,blinkCurve(seconds,0));raf=requestAnimationFrame(animate);
-    };
-    raf=requestAnimationFrame(animate);
-   },4200+Math.random()*2900);
+    if(paused||action||drag)return;
+    play(autonomous[idleIndex++%autonomous.length]);
+   },idleIndex===0?3200:5700+Math.random()*3600);
   }
-  function play(kind,seconds){
-   if(paused)return;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);
-   motion=kind;start=performance.now();length=seconds;previous=0;raf=requestAnimationFrame(tick);
+  function play(kind,seconds=durations[kind]){
+   if(paused)return;
+   clearTimeout(idle);action={kind,start:performance.now(),length:seconds};request();
   }
-  pose(0);scheduleIdle();
+  pose('rest',0,1);scheduleIdle();
   return {
    greet(seconds=3.2){play('greet',seconds);},
-   notice(){play('notice',1.4);},
-   pause(){paused=true;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);raf=0;pose(0);},
-   resume(){paused=false;sizeCanvas();if(!raf)scheduleIdle();}
+   react(kind){if(social.has(kind))play(kind);},
+   notice(){play('notice');},
+   look(x,y){
+    if(paused||drag)return;
+    targetX=THREE.MathUtils.clamp(x,-1,1);targetY=THREE.MathUtils.clamp(y,-1,1);request();
+   },
+   drag(active){
+    if(paused||drag===active)return;
+    drag=active;
+    if(active){action=null;targetX=targetY=0;clearTimeout(idle);request();}
+    else play('settle');
+   },
+   pause(){
+    paused=true;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);raf=0;
+    action=null;drag=false;targetX=targetY=gazeX=gazeY=dragBlend=0;pose('rest',0,1);
+   },
+   resume(){paused=false;sizeCanvas();if(!action)scheduleIdle();}
   };
  }catch(error){resizeObserver?.disconnect();controls?.dispose();renderer.dispose();throw error;}
  finally{draco.dispose();}

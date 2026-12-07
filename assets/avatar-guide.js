@@ -9,9 +9,9 @@
   const stream = navigator.connection;
   const intro = '你好，我是 mizy 的数字分身。';
   const lines = [
-    '想看 3D？首页的查看器可以直接打开 STEP。',
-    '下面有些打印作品，从草图到实物都能看到。',
-    '逛累了，吉他谱库里可以挑首歌。'
+    {text:'想看 3D？首页的查看器可以直接打开 STEP。', motion:'present'},
+    {text:'下面有些打印作品，从草图到实物都能看到。', motion:'nod'},
+    {text:'逛累了，吉他谱库里可以挑首歌。', motion:'cheer'}
   ];
   let actor, loading, mode, hideTimer, hoverTimer, started = false;
   let next = 0, press = null, moved = false;
@@ -31,10 +31,11 @@
   function activate() {
     if (!actor || document.hidden || reduced.matches) return;
     if (pending) {
-      say(pending, 'click', 6500);
+      const turn = pending;
+      say(turn.text, 'click', 6500);
       pending = null;
       needsWelcome = false;
-      actor.greet(2.8);
+      if (actor.react) actor.react(turn.motion); else actor.greet(2.8);
     } else if (mode === 'hover') {
       needsWelcome = false;
       actor.notice();
@@ -49,7 +50,7 @@
     if (!interactive && (guide.dataset.avatarReady === 'fallback' || stream?.saveData || /^(slow-)?2g$/.test(stream?.effectiveType || ''))) return;
     guide.dataset.avatarReady = 'loading';
     const aborter = new AbortController();
-    const timer = setTimeout(() => aborter.abort(), 30000);
+    const timer = setTimeout(() => aborter.abort(), 60000);
     const model = fetch(modelURL, {signal:aborter.signal}).then(response => {
       if (!response.ok) throw new Error('3D asset could not be downloaded');
       return response.arrayBuffer();
@@ -65,7 +66,7 @@
       retries++;
       if (pending) {
         say('3D 没加载成功，点我重试。', 'click', 6500);
-        pending = null;
+        // Keep the gesture queued so retrying does not advance the conversation.
       }
     }).finally(() => {
       clearTimeout(timer);
@@ -103,18 +104,36 @@
     moved = false;
   });
   const testMove = e => {
-    if (press?.[2] === e.pointerId && Math.hypot(e.clientX - press[0], e.clientY - press[1]) > 6) moved = true;
+    if (press?.[2] === e.pointerId && Math.hypot(e.clientX - press[0], e.clientY - press[1]) > 6 && !moved) {
+      moved = true;
+      actor?.drag?.(true);
+    }
   };
+  const endDrag = () => { press = null; actor?.drag?.(false); };
   trigger.addEventListener('pointermove', testMove);
-  trigger.addEventListener('pointerup', e => { testMove(e); press = null; });
-  trigger.addEventListener('pointercancel', () => { press = null; moved = true; });
-  trigger.addEventListener('lostpointercapture', () => { press = null; });
+  trigger.addEventListener('pointerup', e => { testMove(e); endDrag(); });
+  trigger.addEventListener('pointercancel', () => { moved = true; endDrag(); });
+  trigger.addEventListener('lostpointercapture', endDrag);
+  let looking = false;
+  document.addEventListener('pointermove', e => {
+    if (!actor?.look || reduced.matches || document.hidden || press || e.pointerType !== 'mouse') return;
+    const r = trigger.getBoundingClientRect();
+    const x = (e.clientX - (r.left+r.right)*.5)/(r.width*.65);
+    const y = ((r.top+r.bottom)*.5 - e.clientY)/(r.height*.64);
+    const near = Math.hypot(x,y) < 1.75;
+    if (near || looking) actor.look(near?x:0,near?y:0);
+    looking = near;
+  }, {passive:true});
+  document.addEventListener('pointerleave', () => {
+    if (looking) actor?.look?.(0,0);
+    looking = false;
+  });
   trigger.addEventListener('click', e => {
     if (e.detail && moved) return;
     clearTimeout(hoverTimer);
     const line = pending || lines[next++ % lines.length];
     if (reduced.matches || !navigator.onLine) {
-      say(line, 'click', 6500);
+      say(line.text, 'click', 6500);
       return;
     }
     pending = line;
