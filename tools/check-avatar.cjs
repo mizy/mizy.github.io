@@ -12,7 +12,7 @@ const assert = require('node:assert/strict');
     const figure = d.locator('#avatar-canvas');
     await d.goto(url);
     await waitLine(d, '数字分身');
-    await d.waitForFunction(() => document.querySelector('#avatar-guide').dataset.avatarReady, {}, {timeout:30000});
+    await d.waitForFunction(() => document.querySelector('#avatar-guide').dataset.avatarReady === 'yes', {}, {timeout:30000});
     assert.equal(await g.getAttribute('data-avatar-ready'), 'yes');
     assert.equal(await trigger.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
     assert.equal(await g.locator('button').count(), 1);
@@ -71,7 +71,32 @@ const assert = require('node:assert/strict');
     await reduced.locator('#avatar-trigger').click();
     await waitLine(reduced,'STEP');
     assert.deepEqual(modelRequests,[]);
+
+    // First interaction during a slow load must survive even after the original intro expires.
+    const slow = await b.newPage({serviceWorkers:'block'});
+    let finishDownload;
+    const download = new Promise(r => {finishDownload=r;});
+    await slow.route('**/*.glb', async route => {await download; await route.continue();});
+    await slow.goto(url,{waitUntil:'domcontentloaded'});
+    await slow.locator('#avatar-trigger').click();
+    await waitLine(slow,'正在加载 3D');
+    await slow.waitForTimeout(6800);
+    await waitLine(slow,'正在加载 3D');
+    finishDownload();
+    await waitLine(slow,'STEP');
+    await attr(slow,'mouth',.1);
+
+    // A failed first request should be recoverable without refreshing the homepage.
+    const retry = await b.newPage({serviceWorkers:'block'});
+    let attempts = 0;
+    await retry.route('**/*.glb', async route => {if (++attempts === 1) await route.abort(); else await route.continue();});
+    await retry.goto(url,{waitUntil:'domcontentloaded'});
+    await retry.waitForFunction(() => document.querySelector('#avatar-guide').dataset.avatarReady === 'fallback');
+    await retry.locator('#avatar-trigger').click();
+    await waitLine(retry,'STEP');
+    await attr(retry,'mouth',.1);
+    assert.equal(attempts,2);
     assert.deepEqual(failures,[]);
-    console.log('3D intro, mouse hover and click, mouth/blink/smile, no panel, no click on drag, keyboard, bubble expiry, touch, offline, reduced motion, and homepage search passed.');
+    console.log('3D intro, mouse hover and click, mouth/blink/smile, no panel, no click on drag, keyboard, bubble expiry, touch, offline, reduced motion, slow loading, retry, and homepage search passed.');
   } finally { await b.close(); }
 })().catch(e => {console.error(e);process.exit(1);});

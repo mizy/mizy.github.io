@@ -15,6 +15,8 @@
   ];
   let actor, loading, mode, hideTimer, hoverTimer, started = false;
   let next = 0, press = null, moved = false;
+  let pending = null, needsWelcome = true, retries = 0;
+  const modelURL = new URL('./avatar/guide-expressions.glb', document.currentScript.src);
   function clearBubble() {
     clearTimeout(hideTimer);
     mode = null;
@@ -26,15 +28,50 @@
     reply.textContent = text;
     if(ms) hideTimer = setTimeout(clearBubble, ms);
   }
-  function mount() {
-    if (actor || loading || document.hidden || reduced.matches || stream?.saveData || /^(slow-)?2g$/.test(stream?.effectiveType || '')) return;
-    loading = import('./avatar/actor.mjs').then(m => m.mountActor(figure)).then(model => {
-      actor = model;
+  function activate() {
+    if (!actor || document.hidden || reduced.matches) return;
+    if (pending) {
+      say(pending, 'click', 6500);
+      pending = null;
+      needsWelcome = false;
+      actor.greet(2.8);
+    } else if (mode === 'hover') {
+      needsWelcome = false;
+      actor.notice();
+    } else if (needsWelcome) {
+      needsWelcome = false;
+      say(intro, 'intro', 6500);
+      actor.greet();
+    }
+  }
+  function mount(interactive = false) {
+    if (actor || loading || document.hidden || reduced.matches || !navigator.onLine) return;
+    if (!interactive && (guide.dataset.avatarReady === 'fallback' || stream?.saveData || /^(slow-)?2g$/.test(stream?.effectiveType || ''))) return;
+    guide.dataset.avatarReady = 'loading';
+    const aborter = new AbortController();
+    const timer = setTimeout(() => aborter.abort(), 30000);
+    const model = fetch(modelURL, {signal:aborter.signal}).then(response => {
+      if (!response.ok) throw new Error('3D asset could not be downloaded');
+      return response.arrayBuffer();
+    });
+    const module = retries ? import('./avatar/actor.mjs?retry=' + retries) : import('./avatar/actor.mjs');
+    loading = Promise.all([module,model]).then(([m,buffer]) => m.mountActor(figure,buffer)).then(next => {
+      actor = next;
       guide.dataset.avatarReady = 'yes';
-      if(document.hidden || reduced.matches) actor.pause();
-      else if(mode === 'hover') actor.notice();
-      else if(mode) actor.greet();
-    }).catch(() => { guide.dataset.avatarReady = 'fallback'; });
+      if (document.hidden || reduced.matches) actor.pause();
+      else activate();
+    }).catch(() => {
+      guide.dataset.avatarReady = 'fallback';
+      retries++;
+      if (pending) {
+        say('3D 没加载成功，点我重试。', 'click', 6500);
+        pending = null;
+      }
+    }).finally(() => {
+      clearTimeout(timer);
+      aborter.abort();
+      loading = null;
+    });
   }
   function start() {
     if (!started) {
@@ -48,7 +85,10 @@
     hoverTimer = setTimeout(() => {
       if (press || mode === 'click') return;
       say('嗨，点我打个招呼。', 'hover');
-      if(!reduced.matches) actor?.notice();
+      if(!reduced.matches) {
+        if (actor) {needsWelcome = false; actor.notice();}
+        else mount();
+      }
     }, 110);
   });
   trigger.addEventListener('pointerleave', () => {
@@ -72,13 +112,23 @@
   trigger.addEventListener('click', e => {
     if (e.detail && moved) return;
     clearTimeout(hoverTimer);
-    say(lines[next++ % lines.length], 'click', 6500);
-    if(!reduced.matches) actor?.greet(2.8);
-    mount();
+    const line = pending || lines[next++ % lines.length];
+    if (reduced.matches || !navigator.onLine) {
+      say(line, 'click', 6500);
+      return;
+    }
+    pending = line;
+    if (actor) activate();
+    else {
+      say('正在加载 3D…', 'click');
+      mount(true);
+    }
   });
   trigger.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     clearTimeout(hoverTimer);
+    pending = null;
+    needsWelcome = false;
     clearBubble();
   });
   document.addEventListener('visibilitychange', () => {
@@ -89,11 +139,12 @@
     } else {
       if (!reduced.matches) actor?.resume();
       start();
+      activate();
     }
   });
   reduced.addEventListener('change', () => {
     if (reduced.matches) actor?.pause();
-    else if (!document.hidden) { actor?.resume(); mount(); }
+    else if (!document.hidden) { actor?.resume(); mount(); activate(); }
   });
   guide.hidden = false;
   if (!document.hidden) {
@@ -101,9 +152,8 @@
     say(intro, 'intro', 6500);
   }
   const schedule = () => {
-    if ('requestIdleCallback' in window) requestIdleCallback(mount, {timeout:650});
-    else setTimeout(mount, 50);
+    if ('requestIdleCallback' in window) requestIdleCallback(() => mount(), {timeout:650});
+    else setTimeout(() => mount(), 50);
   };
-  if (document.readyState === 'complete') schedule();
-  else window.addEventListener('load', schedule, {once:true});
+  schedule();
 })();

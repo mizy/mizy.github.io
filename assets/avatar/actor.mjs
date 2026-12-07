@@ -7,7 +7,7 @@ function smooth(x){x=clamp(x);return x*x*(3-2*x);}
 const envelope=(t,a,b,c,d)=>smooth((t-a)/(b-a))-smooth((t-c)/(d-c));
 const rad=n=>n*Math.PI/180;
 
-export async function mountActor(canvas){
+export async function mountActor(canvas, modelBuffer){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
  const scene=new THREE.Scene();renderer.setClearColor(0x000000,0);
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.05,12);
@@ -15,7 +15,10 @@ export async function mountActor(canvas){
  const draco=new DRACOLoader();
  try{
   const loader=new GLTFLoader().setDRACOLoader(draco);
-  const gltf=await loader.loadAsync(new URL('./guide-expressions.glb',import.meta.url).href);
+  // An older cached homepage script can still call this without a prefetched buffer.
+  const gltf=await (modelBuffer
+   ? loader.parseAsync(modelBuffer,new URL('./',import.meta.url).href)
+   : loader.loadAsync(new URL('./guide-expressions.glb',import.meta.url).href));
   const root=gltf.scene;root.updateMatrixWorld(true);scene.add(root);
   const frame=new THREE.Box3().setFromObject(root), center=frame.getCenter(new THREE.Vector3());
   const size=frame.getSize(new THREE.Vector3());
