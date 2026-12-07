@@ -2,40 +2,11 @@
 
 .app-preview{display:block;position:relative;aspect-ratio:20/13;background:#0a0d12;border-bottom:1px solid var(--line);overflow:hidden}.app-preview img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}.app-preview:hover img{transform:scale(1.025)}.app-preview .tag{position:absolute;bottom:9px;left:10px;background:#0b111bd9;color:#dbe7f1;padding:2px 7px;font-size:9px;border:1px solid #51617466;z-index:2}.app-body{padding:21px;display:flex;flex-direction:column;flex:1}.app h3{font-size:20px}.app p{font-size:12px}.app .badge{color:#98b1c3}.app{transition:border-color .2s}.app:hover{border-color:#4c7587}.intro{padding:44px 0 34px}.project-section{padding-top:29px}.source-list{margin-top:5px}@media(max-width:1000px){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.app-grid{grid-template-columns:1fr}.app-body{padding:21px}.intro{padding:33px 0 29px}}@media(prefers-reduced-motion:reduce){.app-preview img,.app{transition:none}.app-preview:hover img{transform:none}}
 
-.view-toggle{display:flex;gap:6px}.view-toggle button{color:var(--muted);border:1px solid var(--line);background:transparent;padding:7px 11px;cursor:pointer;font-size:12px;border-radius:4px;line-height:1;white-space:nowrap}.view-toggle button[aria-pressed=true]{background:#17323e;color:var(--green);border-color:#1f4a59}
-.shell-screen{position:absolute;inset:0;overflow:hidden}.shell-screen img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}.app-preview:hover .shell-screen img{transform:scale(1.025)}
-.shell-chrome-browser,.shell-chrome-phone{display:none;position:absolute;z-index:3}
-body[data-shell=browser] .app-preview{aspect-ratio:20/13}
-body[data-shell=browser] .shell-chrome-browser{display:flex;top:0;left:0;right:0;height:24px;background:#1b222c;align-items:center;gap:6px;padding:0 10px}
-body[data-shell=browser] .shell-chrome-browser .dot{width:7px;height:7px;border-radius:50%;background:#48525f}
-body[data-shell=browser] .shell-screen{top:24px}
-body[data-shell=phone] .app-preview{aspect-ratio:9/18;max-width:220px;margin:0 auto;border-radius:26px;border:7px solid #1c232d;background:#000;box-shadow:0 12px 26px -10px #000c}
-body[data-shell=phone] .shell-chrome-phone{display:block;top:9px;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:9px;background:#05070a}
-body[data-shell=phone] .shell-screen{border-radius:18px}
-@media(max-width:580px){body[data-shell=phone] .app-preview{max-width:180px}}
 
-/* ===== shell-switch effects ===== */
-.view-toggle{position:relative;padding:3px;border:1px solid var(--line);border-radius:999px;background:#0b1118;gap:0}
-.view-toggle button{position:relative;z-index:1;border:0;border-radius:999px;background:transparent!important;padding:7px 14px;transition:color .25s}
-.view-toggle button[aria-pressed=true]{color:#06222b;border:0}
-.view-toggle .pill{position:absolute;z-index:0;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:linear-gradient(135deg,#6ad7ef,#7c9cff);box-shadow:0 0 18px #6ad7ef88;transition:transform .45s cubic-bezier(.34,1.56,.64,1),width .45s cubic-bezier(.34,1.56,.64,1)}
 
 .app-grid{perspective:1200px}
-.app-preview{transition:aspect-ratio .5s,max-width .5s,border-radius .5s,box-shadow .4s,transform .35s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;will-change:transform}
-.app-preview::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff22 48%,transparent 60%);transform:translateX(-120%);transition:transform .8s}
 .app-preview:hover::after{transform:translateX(120%)}
-body[data-shell=phone] .app-preview{box-shadow:0 22px 40px -14px #000,0 0 0 1px #3a4656,inset 0 0 0 1px #ffffff14,0 0 36px -8px #6ad7ef55;background:linear-gradient(160deg,#2a3442,#0a0d12)}
-body[data-shell=phone] .app:hover .app-preview{box-shadow:0 30px 50px -14px #000,0 0 0 1px #6ad7ef88,0 0 44px -4px #6ad7ef88}
-body[data-shell=phone] .shell-chrome-phone::after{content:"";position:absolute;right:7px;top:5px;width:5px;height:5px;border-radius:50%;background:#16324a;box-shadow:0 0 4px #4aa8ff}
-body[data-shell=browser] .app-preview{border-radius:10px;box-shadow:0 18px 36px -16px #000,0 0 0 1px #2b3543}
-body[data-shell=browser] .shell-chrome-browser .dot:nth-child(1){background:#ff5f57}
-body[data-shell=browser] .shell-chrome-browser .dot:nth-child(2){background:#febc2e}
-body[data-shell=browser] .shell-chrome-browser .dot:nth-child(3){background:#28c840}
 
-@keyframes shellIn{0%{opacity:0;transform:translateY(18px) rotateX(-18deg) scale(.92)}100%{opacity:1;transform:none}}
-body.shell-switching .app-preview{animation:shellIn .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i,0)*70ms)}
-.app{animation:shellIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
-@media(prefers-reduced-motion:reduce){.app,body.shell-switching .app-preview{animation:none}.app-preview,.app-preview::after,.view-toggle .pill{transition:none}}
 
 
 /* Editorial overview; the existing directory keeps its original controls. */

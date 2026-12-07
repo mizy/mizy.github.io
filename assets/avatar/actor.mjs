@@ -8,14 +8,14 @@ const envelope=(t,a,b,c,d)=>smooth((t-a)/(b-a))-smooth((t-c)/(d-c));
 const rad=n=>n*Math.PI/180;
 
 export async function mountActor(canvas){
- const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x182439);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+ const scene=new THREE.Scene();renderer.setClearColor(0x000000,0);
  const camera=new THREE.OrthographicCamera(-1,1,1,-1,.05,12);
  let controls, resizeObserver;
  const draco=new DRACOLoader();
  try{
   const loader=new GLTFLoader().setDRACOLoader(draco);
-  const gltf=await loader.loadAsync(new URL('./guide.glb',import.meta.url).href);
+  const gltf=await loader.loadAsync(new URL('./guide-expressions.glb',import.meta.url).href);
   const root=gltf.scene;root.updateMatrixWorld(true);scene.add(root);
   const frame=new THREE.Box3().setFromObject(root), center=frame.getCenter(new THREE.Vector3());
   const size=frame.getSize(new THREE.Vector3());
@@ -52,8 +52,10 @@ export async function mountActor(canvas){
   const rest=Object.fromEntries(keys.map(n=>[n,j[n].quaternion.clone()]));
   const e=j.Head.rotation.clone(), q=j.Head.quaternion.clone();
   const set=(n,x,y,z)=>j[n].quaternion.copy(rest[n]).multiply(q.setFromEuler(e.set(rad(x),rad(y),rad(z),'XYZ')));
-  let raf=0, start=0, length=3.2, paused=false, previous=0;
-  function pose(t){
+  if(!face.some(o=>o.morphTargetDictionary.blink!==undefined)||!face.some(o=>o.morphTargetDictionary.smile!==undefined))throw new Error('Missing expressions');
+  let raf=0, start=0, length=3.2, paused=false, previous=0, idle=0;
+  const blinkCurve=(t,offset)=>envelope(t,offset,offset+.075,offset+.106,offset+.225);
+  function pose(t,idleBlink=0){
    const greeting=envelope(t,.03,.54,length*.58,length);
    const wave=Math.sin(t*7.1)*greeting;
    const nod=envelope(t,.09,.34,.41,.82)-.45*envelope(t,1.52,1.82,1.91,2.23);
@@ -64,24 +66,44 @@ export async function mountActor(canvas){
    set('HandR',-5*greeting,-10*greeting+12*wave,0);
    const voiced=t<length-.1 && t>.13 && !(t>1.16&&t<1.37);
    const open=voiced?greeting*(.16+.54*Math.pow(.5+.5*Math.sin(t*19),2)):0;
+   const blink=Math.max(idleBlink,blinkCurve(t,.44),blinkCurve(t,1.75));
+   const smile=Math.min(1,.32+greeting*.66)*(1-.6*open);
    for(const o of face){
+    const blinkIdx=o.morphTargetDictionary.blink;
+    if(blinkIdx!==undefined){o.morphTargetInfluences[blinkIdx]=blink;o.visible=blink>(o.name.startsWith('EyeCrease')?.72:.025);}
+    const smileIdx=o.morphTargetDictionary.smile;if(smileIdx!==undefined)o.morphTargetInfluences[smileIdx]=smile;
     const i=o.morphTargetDictionary.aa;if(i!==undefined)o.morphTargetInfluences[i]=open;
     if(o.name.includes('InnerMouth')||o.parent?.name.includes('InnerMouth'))o.visible=open>.035;
    }
    canvas.dataset.actorProgress=t.toFixed(2);
+   canvas.dataset.blink=blink.toFixed(2);canvas.dataset.smile=smile.toFixed(2);canvas.dataset.mouth=open.toFixed(2);
    draw();
   }
   function tick(ts){
    raf=0;if(paused)return;const t=(ts-start)*.001;
-   if(t>=length){pose(0);return;}
+   if(t>=length){pose(0);scheduleIdle();return;}
    if(ts-previous>=30){pose(t);previous=ts;}
    raf=requestAnimationFrame(tick);
   }
-  pose(0);
+  function scheduleIdle(){
+   clearTimeout(idle);if(paused)return;
+   idle=setTimeout(()=>{
+    if(paused||raf)return;
+    const base=performance.now();
+    const animate=time=>{
+     raf=0;if(paused)return;
+     const seconds=(time-base)*.001;
+     if(seconds>.25){pose(0);scheduleIdle();return;}
+     pose(0,blinkCurve(seconds,0));raf=requestAnimationFrame(animate);
+    };
+    raf=requestAnimationFrame(animate);
+   },4200+Math.random()*2900);
+  }
+  pose(0);scheduleIdle();
   return {
-   greet(seconds=3.2){if(paused)return;if(raf)cancelAnimationFrame(raf);start=performance.now();length=seconds;raf=requestAnimationFrame(tick);},
-   pause(){paused=true;if(raf)cancelAnimationFrame(raf);raf=0;pose(0);},
-   resume(){paused=false;sizeCanvas();}
+   greet(seconds=3.2){if(paused)return;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);start=performance.now();length=seconds;raf=requestAnimationFrame(tick);},
+   pause(){paused=true;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);raf=0;pose(0);},
+   resume(){paused=false;sizeCanvas();if(!raf)scheduleIdle();}
   };
  }catch(error){resizeObserver?.disconnect();controls?.dispose();renderer.dispose();throw error;}
  finally{draco.dispose();}

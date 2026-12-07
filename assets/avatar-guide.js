@@ -6,7 +6,7 @@
   const toggle = $('avatar-toggle'), body = $('avatar-body'), reply = $('avatar-reply');
   const answerLink = $('avatar-answer-link'), form = $('avatar-form'), field = $('avatar-question');
   const speech = $('avatar-read');
-  const intro = '你好，我是 mizy 的数字分身。这里有浏览器里的图形工具，也有从模型做到实物的作品。你想先看看哪一个？';
+  const intro = reply.textContent.trim();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stream = navigator.connection;
   const projects = new Map((window.PROJECTS || []).map(item => [item.name, item]));
@@ -62,22 +62,35 @@
     actor?.greet(2.8);
   }
   function mount(){
-    if(actor||loading||document.hidden||body.hidden||reduced.matches||stream?.saveData||/^(slow-)?2g$/.test(stream?.effectiveType||''))return;
+    if(actor||loading||document.hidden||reduced.matches||stream?.saveData||/^(slow-)?2g$/.test(stream?.effectiveType||''))return;
     loading=import('./avatar/actor.mjs').then(m=>m.mountActor($('avatar-canvas'))).then(next=>{
       actor=next;guide.dataset.avatarReady='yes';
-      if(!body.hidden){next.resume();if(!introShown){introShown=true;next.greet(3.2);}}
+      if(!document.hidden){next.resume();if(!introShown){introShown=true;next.greet(3.2);}}
     }).catch(()=>{guide.dataset.avatarReady='fallback';});
   }
   function setOpen(open){
     body.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
-    toggle.textContent=open?'最小化':'展开';
-    if(open){actor?.resume();mount();} else {actor?.pause();stopReading();}
+    const label=open?'收起对话':'展开对话';
+    toggle.title=label;toggle.querySelector('.sr-only').textContent=label;
+    toggle.querySelector('[aria-hidden]').textContent=open?'−':'＋';
+    if(open){actor?.resume();mount();} else stopReading();
   }
   toggle.addEventListener('click',()=>setOpen(body.hidden));
+  const figure=$('avatar-canvas');
+  let touch=null;
+  figure.addEventListener('pointerdown',e=>{touch=[e.clientX,e.clientY,performance.now(),e.pointerId];});
+  figure.addEventListener('pointercancel',()=>{touch=null;});
+  figure.addEventListener('pointerup',e=>{
+    const old=touch;touch=null;
+    if(!old||old[3]!==e.pointerId||performance.now()-old[2]>420||
+       Math.hypot(e.clientX-old[0],e.clientY-old[1])>6)return;
+    if(body.hidden)setOpen(true);
+    actor?.greet(2.8);
+  });
   guide.addEventListener('keydown',e=>{if(e.key==='Escape'&&!body.hidden){setOpen(false);toggle.focus();}});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){actor?.pause();stopReading();}
-    else if(!body.hidden){actor?.resume();mount();}
+    else {actor?.resume();mount();}
   });
   form.addEventListener('submit',e=>{
     e.preventDefault(); const q=field.value.trim().slice(0,120); if(!q)return;

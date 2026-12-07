@@ -27,18 +27,20 @@
   </div>
   <p class="quiet-archive"><span>还有一些较早的作品</span> <a href="/MiniGL/">MiniGL</a> <a href="/miniGPU/">miniGPU</a> <a href="/MMEditor/">MMEditor</a></p>
 </section>
-<section id="projects"><div class="directory-heading"><h2>项目目录</h2><div class="links"><a href="#apps">在线应用</a><a href="#source">开源项目</a></div></div><div class="tools"><div class="filters" role="group" aria-label="筛选项目"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="apps" aria-pressed="false">在线应用</button><button data-filter="source" aria-pressed="false">源码与实验</button></div><div class="view-toggle" role="group" aria-label="预览视图"><button data-view="phone" aria-pressed="true" title="手机视图">📱 手机</button><button data-view="browser" aria-pressed="false" title="浏览器视图">💻 浏览器</button></div><label><span class="sr-only">搜索项目名称或介绍</span><input id="search" type="search" placeholder="搜索项目名称或介绍"></label></div>
+<section id="projects"><div class="directory-heading"><h2>项目目录</h2><div class="links"><a href="#apps">在线应用</a><a href="#source">开源项目</a></div></div><div class="tools"><div class="filters" role="group" aria-label="筛选项目"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="apps" aria-pressed="false">在线应用</button><button data-filter="source" aria-pressed="false">源码与实验</button></div><label><span class="sr-only">搜索项目名称或介绍</span><input id="search" type="search" placeholder="搜索项目名称或介绍"></label></div>
 <section id="apps" class="project-section"><div class="section-heading"><h2>应用与创作</h2><p>查看实际界面，直接打开使用。</p></div><div id="app-grid" class="app-grid"></div></section>
 <section id="source" class="project-section"><div class="section-heading"><h2>源码、工具与早期实验</h2><p>有些是完整工具，有些是探索过程中的作品。</p></div><div id="source-list" class="source-list"></div></section><p id="empty" hidden>没有找到这个项目。换个关键词试试。</p><p id="results" class="sr-only" role="status" aria-live="polite"></p><noscript><p>应用入口：<a href="/sim-sketch/">SimSketch</a> · <a href="/mz-3d-viewer/">3D 查看器</a> · <a href="/pillbox/">小药仓</a> · <a href="/mz-guitar-tabs-collect/">吉他谱库</a> · <a href="/badminton-web/">Rally Arena</a>。<a href="https://github.com/mizy?tab=repositories">查看全部公开源码</a></p></noscript></section>
 </main><footer><span>mizy / 个人主页</span><a href="https://github.com/mizy?tab=repositories">全部公开仓库 ↗</a><a href="#">回到顶部 ↑</a></footer><aside id="avatar-guide" aria-label="数字人项目向导" hidden>
-  <div class="avatar-top"><strong>项目向导</strong><button id="avatar-toggle" type="button" aria-expanded="true" aria-controls="avatar-body">最小化</button></div>
-  <div id="avatar-body">
-    <div class="avatar-presentation">
-      <div class="avatar-stage"><img src="assets/avatar/guide.webp" width="192" height="208" alt="" decoding="async" fetchpriority="low"><canvas id="avatar-canvas" aria-label="可旋转的 3D 数字分身"></canvas></div>
-      <div><p id="avatar-reply" role="status" aria-live="polite">你好，我是 mizy 的数字分身。这里有浏览器里的图形工具，也有从模型做到实物的作品。你想先看看哪一个？</p><a id="avatar-answer-link" href="#projects" hidden>浏览全部项目</a></div>
-    </div>
-    <div class="avatar-actions" role="group" aria-label="问向导">
-      <button type="button" data-avatar-topic="viewer">玩 3D</button><button type="button" data-avatar-topic="sketch">画草图</button><button type="button" data-avatar-topic="print">看打印成品</button><button id="avatar-read" type="button" aria-pressed="false" title="使用设备本地语音朗读" hidden>朗读</button>
+  <div class="avatar-stage">
+    <img src="assets/avatar/guide.webp" width="192" height="208" alt="" decoding="async" fetchpriority="low">
+    <canvas id="avatar-canvas" aria-label="可拖动转向的 3D 数字分身"></canvas>
+    <button id="avatar-toggle" type="button" aria-expanded="true" aria-controls="avatar-body" title="收起对话"><span class="sr-only">收起对话</span><span aria-hidden="true">−</span></button>
+  </div>
+  <div id="avatar-body" class="avatar-bubble">
+    <p id="avatar-reply" role="status" aria-live="polite">你好，我是 mizy 的数字分身。想看看浏览器能做的 3D 工具，还是我做出来的实物？</p>
+    <a id="avatar-answer-link" href="#projects" hidden>浏览全部项目</a>
+    <div class="avatar-actions" role="group" aria-label="问数字人">
+      <button type="button" data-avatar-topic="viewer">玩 3D</button><button type="button" data-avatar-topic="sketch">画草图</button><button type="button" data-avatar-topic="print">看打印</button><button id="avatar-read" type="button" aria-pressed="false" title="用设备本地语音朗读" hidden>朗读</button>
     </div>
     <details><summary>问一个项目</summary><form id="avatar-form"><label for="avatar-question" class="sr-only">你想了解哪个项目？</label><input id="avatar-question" name="question" placeholder="比如：怎么打开 STEP？" maxlength="120" autocomplete="off" spellcheck="false"><button type="submit">问问</button></form></details>
   </div>
