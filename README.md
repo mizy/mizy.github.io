@@ -48,8 +48,8 @@ Historical descriptions were checked against the public mizy profile README hist
 
 ## 首页数字人
 
-右下角显示独立的透明背景 3D 角色，文字气泡与角色分开。首屏加载后打一次招呼；有眨眼、微笑、口型与抬手。主网站和项目导航不等 3D 就能使用；对话气泡可收起，低流量、减少动态或没有可用显卡时使用静态头像。几个主题按钮和短问句只查主页的公开项目目录，不请求问答 API、不存问题。仅访客主动点「朗读」并且浏览器有本机中文语音时发声；不使用或发布真人音频。
+右下角为独立透明背景的 3D 数字人：进站打招呼，悬停抬头微笑，点击或手机轻点会挥手并换一句气泡文字，拖动可转向。没有对话面板、输入框或自动播放音频；气泡会自行消失。低流量、减少动态、离线或没有可用显卡时可用静态形象，保留点击气泡。
 
 头像播放模块使用 Three.js 0.187.0 与 Draco 解码，不影响页面已有的 3D Viewer 应用入口。依赖含许可证，使用 `python3 tools/copy-avatar-runtime.py /path/to/node_modules/three` 固定更新；`guide-expressions.glb` 为当前造型的独立网页导出，不含语音、原始参考或 Blender 文件。响应图片及向导 UI 可以离线，重模型不进预缓存。
 
-测试：启动静态服务器后，运行 `SITE_URL=http://127.0.0.1:8771/ node tools/check-avatar.cjs`（需 Playwright；可用 `PLAYWRIGHT_PATH` 和 `CHROME_PATH` 指向既有安装）。覆盖默认 3D 打招呼、项目按钮、短问答、折叠、移动布局、主页搜索、离线及减少动态。
+测试：启动静态服务器后，运行 `SITE_URL=http://127.0.0.1:8771/ node tools/check-avatar.cjs`（需 Playwright；可用 `PLAYWRIGHT_PATH` 和 `CHROME_PATH` 指向既有安装）。覆盖默认 3D 打招呼、悬停、点击与触屏、拖动不误触、键盘、移动布局、主页搜索、离线及减少动态。

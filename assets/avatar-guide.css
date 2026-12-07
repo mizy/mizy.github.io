@@ -1,30 +1,17 @@
-#avatar-guide[hidden],#avatar-guide [hidden]{display:none!important}
+#avatar-guide[hidden]{display:none!important}
 #avatar-guide{--actor-width:clamp(138px,16vw,218px);--actor-height:clamp(172px,20vw,270px);position:fixed;z-index:40;right:max(6px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));width:var(--actor-width);height:var(--actor-height);pointer-events:none;color:#f3f5f6;text-align:left;font:14px/1.5 system-ui,sans-serif}
-#avatar-guide .avatar-stage{position:absolute;inset:0;pointer-events:auto}
+#avatar-guide .avatar-stage{appearance:none;border:0;border-radius:18px;background:transparent;padding:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:pointer;touch-action:pan-y}
+#avatar-guide .avatar-stage:focus-visible{outline:2px solid #8bd4c9;outline-offset:-4px}
 #avatar-guide .avatar-stage :is(img,canvas){position:absolute;inset:0;display:block;width:100%;height:100%;filter:drop-shadow(0 4px 9px #02050a55)}
 #avatar-guide .avatar-stage img{object-fit:contain;pointer-events:none}
-#avatar-guide .avatar-stage canvas{visibility:hidden;touch-action:pan-y;cursor:grab}
+#avatar-guide .avatar-stage canvas{visibility:hidden;touch-action:pan-y}
 #avatar-guide .avatar-stage canvas:active{cursor:grabbing}
 #avatar-guide[data-avatar-ready=yes] .avatar-stage img{visibility:hidden}
 #avatar-guide[data-avatar-ready=yes] .avatar-stage canvas{visibility:visible}
-#avatar-guide .avatar-bubble{pointer-events:auto;position:absolute;right:calc(100% - 10px);bottom:clamp(48px,8vw,104px);width:clamp(166px,23vw,270px);padding:11px 13px 9px;background:#192434f5;border:1px solid #354358;border-radius:16px;box-shadow:0 8px 30px #0005;max-height:min(55dvh,285px);overflow:auto}
-#avatar-guide .avatar-bubble:after{content:"";position:absolute;width:7px;height:7px;right:5px;bottom:11px;border-radius:50%;background:#8bd4c9;opacity:.55}
-#avatar-guide #avatar-reply{margin:0 0 4px;color:#e7ebef;font-size:.84rem}
-#avatar-guide #avatar-answer-link{display:inline-block;margin:1px 0 4px;color:#91d6ca}
-#avatar-guide .avatar-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
-#avatar-guide button{font:inherit;line-height:1.15;padding:4px 7px;border:1px solid #455568;border-radius:7px;background:#212f40;color:#e8eff2;cursor:pointer;min-height:26px;font-size:.75rem}
-#avatar-guide button:hover{background:#314258}
-#avatar-guide #avatar-toggle{position:absolute;right:3px;top:3px;min-height:28px;min-width:28px;border-radius:999px;padding:0;background:#121d2de8;color:#cad8e5;z-index:1}
-#avatar-guide details{margin-top:5px}
-#avatar-guide summary{cursor:pointer;color:#bfcddd;font-size:.76rem}
-#avatar-guide form{display:flex;margin-top:6px;gap:5px}
-#avatar-guide input{min-width:0;flex:1;font:inherit;border:1px solid #46566d;background:#101923;color:#fff;border-radius:6px;padding:4px 6px}
-#avatar-guide :is(button,summary,input,a):focus-visible{outline:2px solid #8bd4c9;outline-offset:2px}
+#avatar-guide .avatar-bubble{position:absolute;right:calc(100% - 10px);bottom:clamp(50px,8vw,104px);width:max-content;max-width:min(255px,calc(100vw - var(--actor-width) - 20px));margin:0;padding:8px 12px;background:#192434f5;border:1px solid #354358;border-radius:14px;color:#edf2f7;box-shadow:0 5px 18px #0004;font-size:.84rem;overflow-wrap:anywhere}
+#avatar-guide .avatar-bubble:empty{opacity:0;padding:0;border:none;box-shadow:none}
+#avatar-guide .avatar-bubble:not(:empty):after{content:"";position:absolute;width:7px;height:7px;right:-5px;bottom:12px;transform:rotate(-45deg);border-right:1px solid #354358;border-bottom:1px solid #354358;background:#192434}
 @media(max-width:560px){
- #avatar-guide{--actor-width:118px;--actor-height:144px;right:max(4px,env(safe-area-inset-right))}
- #avatar-guide .avatar-bubble{right:calc(100% - 5px);bottom:25px;width:min(215px,calc(100vw - 133px));padding:8px 9px}
- #avatar-guide #avatar-reply{font-size:.77rem}
- #avatar-guide #avatar-toggle{right:1px;top:0}
- #avatar-guide .avatar-actions{gap:3px}
- #avatar-guide button{padding:4px 6px}
+ #avatar-guide{--actor-width:110px;--actor-height:134px;right:max(4px,env(safe-area-inset-right))}
+ #avatar-guide .avatar-bubble{right:100%;bottom:40px;max-width:min(205px,calc(100vw - 131px));font-size:.78rem}
 }

@@ -53,19 +53,20 @@ export async function mountActor(canvas){
   const e=j.Head.rotation.clone(), q=j.Head.quaternion.clone();
   const set=(n,x,y,z)=>j[n].quaternion.copy(rest[n]).multiply(q.setFromEuler(e.set(rad(x),rad(y),rad(z),'XYZ')));
   if(!face.some(o=>o.morphTargetDictionary.blink!==undefined)||!face.some(o=>o.morphTargetDictionary.smile!==undefined))throw new Error('Missing expressions');
-  let raf=0, start=0, length=3.2, paused=false, previous=0, idle=0;
+  let raf=0, start=0, length=3.2, paused=false, previous=0, idle=0, motion="greet";
   const blinkCurve=(t,offset)=>envelope(t,offset,offset+.075,offset+.106,offset+.225);
   function pose(t,idleBlink=0){
    const greeting=envelope(t,.03,.54,length*.58,length);
-   const wave=Math.sin(t*7.1)*greeting;
+   const speaking=motion==='greet'?greeting:0;
+   const wave=Math.sin(t*7.1)*speaking;
    const nod=envelope(t,.09,.34,.41,.82)-.45*envelope(t,1.52,1.82,1.91,2.23);
    set('Chest',-1.4*greeting,2.6*greeting,-2*greeting);
-   set('Head',5.3*nod,-4.1*greeting,3.1*greeting);
-   set('UpperArmR',-16*greeting,0,-12*greeting);
-   set('ForearmR',-39*greeting,0,-11*greeting+6*wave);
-   set('HandR',-5*greeting,-10*greeting+12*wave,0);
+   set('Head',5.3*nod,-4.1*greeting,4.2*greeting);
+   set('UpperArmR',-16*speaking,0,-12*speaking);
+   set('ForearmR',-39*speaking,0,-11*speaking+6*wave);
+   set('HandR',-5*speaking,-10*speaking+12*wave,0);
    const voiced=t<length-.1 && t>.13 && !(t>1.16&&t<1.37);
-   const open=voiced?greeting*(.16+.54*Math.pow(.5+.5*Math.sin(t*19),2)):0;
+   const open=voiced?speaking*(.16+.54*Math.pow(.5+.5*Math.sin(t*19),2)):0;
    const blink=Math.max(idleBlink,blinkCurve(t,.44),blinkCurve(t,1.75));
    const smile=Math.min(1,.32+greeting*.66)*(1-.6*open);
    for(const o of face){
@@ -99,9 +100,14 @@ export async function mountActor(canvas){
     raf=requestAnimationFrame(animate);
    },4200+Math.random()*2900);
   }
+  function play(kind,seconds){
+   if(paused)return;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);
+   motion=kind;start=performance.now();length=seconds;previous=0;raf=requestAnimationFrame(tick);
+  }
   pose(0);scheduleIdle();
   return {
-   greet(seconds=3.2){if(paused)return;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);start=performance.now();length=seconds;raf=requestAnimationFrame(tick);},
+   greet(seconds=3.2){play('greet',seconds);},
+   notice(){play('notice',1.4);},
    pause(){paused=true;clearTimeout(idle);if(raf)cancelAnimationFrame(raf);raf=0;pose(0);},
    resume(){paused=false;sizeCanvas();if(!raf)scheduleIdle();}
   };
