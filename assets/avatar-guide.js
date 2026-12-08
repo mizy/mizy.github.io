@@ -4,6 +4,7 @@
   if (!guide) return;
   const trigger = document.getElementById('avatar-trigger');
   const reply = document.getElementById('avatar-reply');
+  const loadStatus = document.getElementById('avatar-load-status');
   const figure = document.getElementById('avatar-canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stream = navigator.connection;
@@ -50,10 +51,16 @@
       actor.greet();
     }
   }
+  function setLoadState(state, text = '') {
+    guide.dataset.avatarReady = state;
+    if (state === 'loading') trigger.setAttribute('aria-busy', 'true');
+    else trigger.removeAttribute('aria-busy');
+    if (loadStatus) loadStatus.textContent = text;
+  }
   function mount(interactive = false) {
     if (actor || loading || document.hidden || reduced.matches || !navigator.onLine) return;
     if (!interactive && (guide.dataset.avatarReady === 'fallback' || stream?.saveData || /^(slow-)?2g$/.test(stream?.effectiveType || ''))) return;
-    guide.dataset.avatarReady = 'loading';
+    setLoadState('loading', '数字人加载中…');
     const aborter = new AbortController();
     const timer = setTimeout(() => aborter.abort(), 60000);
     const model = fetch(modelURL, {signal:aborter.signal}).then(response => {
@@ -63,16 +70,13 @@
     const module = retries ? import('./avatar/actor.mjs?retry=' + retries) : import('./avatar/actor.mjs');
     loading = Promise.all([module,model]).then(([m,buffer]) => m.mountActor(figure,buffer)).then(next => {
       actor = next;
-      guide.dataset.avatarReady = 'yes';
+      setLoadState('yes');
       if (document.hidden || reduced.matches) actor.pause();
       else activate();
     }).catch(() => {
-      guide.dataset.avatarReady = 'fallback';
+      setLoadState('fallback', '加载失败，点我重试');
+      // Keep the gesture queued so retrying does not advance the conversation.
       retries++;
-      if (pending) {
-        say('3D 没加载成功，点我重试。', 'click', 6500);
-        // Keep the gesture queued so retrying does not advance the conversation.
-      }
     }).finally(() => {
       clearTimeout(timer);
       aborter.abort();
@@ -144,7 +148,7 @@
     pending = line;
     if (actor) activate();
     else {
-      say('正在加载 3D…', 'click');
+      clearBubble();
       mount(true);
     }
   });

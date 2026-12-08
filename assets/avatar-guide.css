@@ -8,6 +8,11 @@
 #avatar-guide .avatar-stage canvas:active{cursor:grabbing}
 #avatar-guide[data-avatar-ready=yes] .avatar-stage img{visibility:hidden}
 #avatar-guide[data-avatar-ready=yes] .avatar-stage canvas{visibility:visible}
+#avatar-guide .avatar-load-status{position:absolute;right:50%;transform:translateX(50%);bottom:9px;display:flex;align-items:center;gap:6px;width:max-content;margin:0;padding:4px 8px;border:1px solid #354358;border-radius:999px;background:#192434f5;color:#edf2f7;font-size:.72rem;box-shadow:0 3px 12px #02050a55}
+#avatar-guide .avatar-load-status:empty{visibility:hidden}
+#avatar-guide[data-avatar-ready=loading] .avatar-load-status::before{content:"";box-sizing:border-box;width:10px;height:10px;border:1.5px solid #526475;border-right-color:#8bd4c9;border-radius:50%;animation:avatar-loading-spin .85s linear infinite}
+@keyframes avatar-loading-spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#avatar-guide .avatar-load-status::before{animation:none}}
 #avatar-guide .avatar-bubble{position:absolute;right:calc(100% - 10px);bottom:clamp(50px,8vw,104px);width:max-content;max-width:min(255px,calc(100vw - var(--actor-width) - 20px));margin:0;padding:8px 12px;background:#192434f5;border:1px solid #354358;border-radius:14px;color:#edf2f7;box-shadow:0 5px 18px #0004;font-size:.84rem;overflow-wrap:anywhere}
 #avatar-guide .avatar-bubble:empty{opacity:0;padding:0;border:none;box-shadow:none}
 #avatar-guide .avatar-bubble:not(:empty):after{content:"";position:absolute;width:7px;height:7px;right:-5px;bottom:12px;transform:rotate(-45deg);border-right:1px solid #354358;border-bottom:1px solid #354358;background:#192434}
