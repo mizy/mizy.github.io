@@ -1,31 +1,32 @@
 'use strict';
 
 // Cache version. Bump this string whenever shell files or the offline page change.
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v13-light';
 const SHELL_CACHE = `mizy-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 
 // Pages and code needed to open the site offline. Downloads are excluded on purpose.
 const SHELL_URLS = [
   '/',
-  '/index.html',
-  '/offline.html',
-  '/manifest.json',
-  '/assets/home.css',
-  '/assets/avatar-guide.css',
-  '/assets/avatar-guide.js',
-  '/assets/avatar/guide.webp',
-  '/assets/home.js',
-  '/assets/projects.js',
-  '/assets/pwa.js',
+  '/assets/badminton-web.webp',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
-  '/assets/thumbnails/mz-3d-print.webp',
-  '/assets/thumbnails/mz-3d-viewer.webp',
-  '/assets/thumbnails/sim-sketch.webp',
-  '/assets/thumbnails/badminton-web.webp',
-  '/assets/thumbnails/mz-guitar-tabs-collect.webp',
-  '/assets/thumbnails/pillbox.webp'
+  '/assets/mountain.webp',
+  '/assets/mz-3d-print.webp',
+  '/assets/mz-3d-viewer.webp',
+  '/assets/mz-avatar-workbench.webp',
+  '/assets/mz-guitar-tabs-collect.webp',
+  '/assets/mz-retire-sim.webp',
+  '/assets/mz-retro-player.webp',
+  '/assets/nano.webp',
+  '/assets/pillbox.webp',
+  '/assets/pwa.js',
+  '/assets/sim-sketch.webp',
+  '/assets/workflow.webp',
+  '/index.html',
+  '/manifest.json',
+  '/offline.html',
+  '/assets/directory.js',
 ];
 
 const DOWNLOAD_EXTENSIONS = ['.3mf', '.stl', '.step', '.stp', '.glb'];
@@ -51,6 +52,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (SHELL_URLS.includes(url.pathname)) {
+    event.respondWith(cacheFirst(request, SHELL_CACHE));
+    return;
+  }
   if (isShellAsset(url.pathname)) {
     event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHE));
   }

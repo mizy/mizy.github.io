@@ -1,40 +1,104 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="mizy 的个人主页：图形渲染、工程工具和从数字模型到实物的作品。"><meta name="theme-color" content="#0e1218"><title>mizy · 作品</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="mizy"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="assets/home.css"><script defer src="assets/projects.js"></script><script defer src="assets/home.js"></script><script defer src="assets/pwa.js"></script><link rel="stylesheet" href="assets/avatar-guide.css">
-<script type="importmap">
-{"imports":{"three":"./assets/avatar/vendor/three/build/three.module.js","three/addons/":"./assets/avatar/vendor/three/examples/jsm/"}}
-</script>
-<script defer src="assets/avatar-guide.js"></script></head>
-<body><a class="skip" href="#projects">跳到项目</a><header><a class="brand" href="/">mizy<span> / </span></a><nav aria-label="主导航"><a href="#about">关于我</a><a href="#impact">作品</a><a href="#projects">项目目录</a><a href="https://github.com/mizy">GitHub ↗</a></nav></header><main>
-<section id="about" class="quiet-intro" aria-labelledby="person-title">
-  <h1 id="person-title">mizy</h1>
-  <div><p>我做浏览器里的图形工具，也会把一些设计打印出来。</p>
-  <a href="#projects">全部应用与源码 <span aria-hidden="true">↓</span></a></div>
-</section>
-<section id="impact" class="quiet-work" aria-label="代表作品">
-  <article class="quiet-feature">
-    <figure class="quiet-figure"><a href="/mz-3d-viewer/" aria-label="打开 mz-3d-viewer"><img src="assets/thumbnails/mz-3d-viewer.webp" width="900" height="585" alt="浏览器里的 3D 查看器，正在显示装配模型"></a>
-    <figcaption><span>mz-3d-viewer</span><span>实际界面</span></figcaption></figure>
-    <div class="quiet-copy"><p class="quiet-index">01 / 浏览器图形</p><h2>mz-3d-viewer</h2>
-      <p>把本机 STEP 拖进来，拆开装配，切一刀看里面，再量两个面之间的距离。文件不用先上传。</p>
-      <div class="links"><a href="/mz-3d-viewer/">打开查看器 ↗</a><a class="secondary" href="https://github.com/mizy/mz-3d-viewer">源码 / SDK</a></div>
-    </div>
-  </article>
-  <div class="quiet-grid">
-    <article class="quiet-card"><figure class="quiet-figure"><a href="/sim-sketch/" aria-label="打开 SimSketch"><img src="assets/thumbnails/sim-sketch.webp" width="900" height="585" alt="SimSketch 应用界面" loading="lazy"></a></figure>
-      <p class="quiet-index">02 / 工程草图</p><h2>SimSketch</h2><p>哪里固定，哪一点受力，力往哪边走。直接标在图上，草图可以保存并继续编辑。</p><div class="links"><a href="/sim-sketch/">打开画板 ↗</a><a class="secondary" href="https://github.com/mizy/sim-sketch">源码</a></div></article>
-    <article class="quiet-card"><figure class="quiet-figure"><a href="/mz-3d-print/" aria-label="打开 3D 打印档案"><img src="assets/thumbnails/mz-3d-print.webp" width="900" height="585" alt="3D 打印档案中的实际模型预览" loading="lazy"></a></figure>
-      <p class="quiet-index">03 / 工作台</p><h2>3D 打印档案</h2><p>模型、制造文件与试作记录放在一起。哪些是原创、哪些改自母版、哪些还没验证，都写在各自项目里。</p><div class="links"><a href="/mz-3d-print/">看模型与试作 ↗</a></div></article>
-  </div>
-  <p class="quiet-archive"><span>还有一些较早的作品</span> <a href="/MiniGL/">MiniGL</a> <a href="/miniGPU/">miniGPU</a> <a href="/MMEditor/">MMEditor</a></p>
-</section>
-<section id="projects"><div class="directory-heading"><h2>项目目录</h2><div class="links"><a href="#apps">在线应用</a><a href="#source">开源项目</a></div></div><div class="tools"><div class="filters" role="group" aria-label="筛选项目"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="apps" aria-pressed="false">在线应用</button><button data-filter="source" aria-pressed="false">源码与实验</button></div><label><span class="sr-only">搜索项目名称或介绍</span><input id="search" type="search" placeholder="搜索项目名称或介绍"></label></div>
-<section id="apps" class="project-section"><div class="section-heading"><h2>应用与创作</h2><p>查看实际界面，直接打开使用。</p></div><div id="app-grid" class="app-grid"></div></section>
-<section id="source" class="project-section"><div class="section-heading"><h2>源码、工具与早期实验</h2><p>有些是完整工具，有些是探索过程中的作品。</p></div><div id="source-list" class="source-list"></div></section><p id="empty" hidden>没有找到这个项目。换个关键词试试。</p><p id="results" class="sr-only" role="status" aria-live="polite"></p><noscript><p>应用入口：<a href="/sim-sketch/">SimSketch</a> · <a href="/mz-3d-viewer/">3D 查看器</a> · <a href="/pillbox/">小药仓</a> · <a href="/mz-guitar-tabs-collect/">吉他谱库</a> · <a href="/badminton-web/">Rally Arena</a>。<a href="https://github.com/mizy?tab=repositories">查看全部公开源码</a></p></noscript></section>
-</main><footer><span>mizy / 个人主页</span><a href="https://github.com/mizy?tab=repositories">全部公开仓库 ↗</a><a href="#">回到顶部 ↑</a></footer><aside id="avatar-guide" aria-label="数字人" hidden>
-  <button id="avatar-trigger" class="avatar-stage" type="button" aria-label="和数字人打个招呼">
-    <img src="assets/avatar/guide.webp" width="192" height="208" alt="" decoding="async" fetchpriority="low">
-    <canvas id="avatar-canvas" aria-hidden="true"></canvas>
-  </button>
-  <p id="avatar-load-status" class="avatar-load-status" role="status" aria-atomic="true"></p>
-  <p id="avatar-reply" class="avatar-bubble" role="status" aria-live="polite" aria-atomic="true"></p>
-</aside></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#f6f7f7"><script defer src="/assets/pwa.js"></script><title>mizy — 图形、智能体与制造</title><link rel="icon" href="data:,">
+<style>
+:root{--lotus:#d398a8;--mist:#a1bbce;--bg:#f6f7f7;--ink:#273f53;--accent:#99576b;--rule:#cbd5dd;--blue:#486c85}*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:0 auto;width:min(88%,1190px)}a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--accent)}nav,footer,.section,.bar,.cluster{display:flex;align-items:center;justify-content:space-between;gap:20px}nav{height:83px;border-bottom:1px solid var(--rule);font-size:14px}nav a:first-child{margin-right:auto;font-size:22px;font-weight:750;letter-spacing:-1px;display:flex;gap:10px;align-items:center}nav a+a{margin-left:15px}svg{width:36px}small,.mono,button,input,footer{font:12px/1.6 Menlo,monospace;letter-spacing:.045em}small{color:#566b7c}i{color:var(--accent);font-style:normal}header{display:grid;grid-template-columns:38% 62%;align-items:center;min-height:490px;padding:52px 0 64px}h1,h2,h3,p,figure{margin:0}h1{font:italic bold clamp(110px,12vw,184px)/1 'Times New Roman',serif;letter-spacing:-.055em;margin:-.06em 0 .23em -.03em}h1{color:#385c78}h1 i{color:var(--lotus);font-size:.76em;margin-left:.09em}header p{font-size:17px;max-width:395px;line-height:1.9}header a{display:inline-block;margin-top:25px;border-bottom:1px solid;padding:0 0 4px;font-weight:550;font-size:14px}header a i{margin-left:19px}figure{position:relative}canvas{width:100%;display:block}figcaption{display:flex;justify-content:space-between;align-items:center;color:#586f80;padding:0 4%}button{cursor:pointer;border:none;color:inherit;background:none;padding:6px}figcaption button{font-size:17px}section{border-top:1px solid var(--ink);padding:32px 0 65px}.section{margin-bottom:30px}h2{font-size:30px;letter-spacing:-1px;font-weight:630}.section small{margin-left:14px}.section i{font:italic 20px Georgia}.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}img{display:block;width:100%;object-fit:cover;border-radius:5px}.pair img{aspect-ratio:1.84}.pair>div:first-child img{object-position:50% 50%}.bar{margin:18px 0 6px}h3{font-size:24px;letter-spacing:-.75px}.pair p,.feature p,.story{color:#495e70;font-size:15px}.pair small{font-size:11px}.feature{margin-top:30px;border-top:1px solid var(--rule);padding:22px 0 0;display:flex;align-items:center;gap:22px}.feature b{font-size:18px}.feature a{margin-left:auto;font-size:14px}.glyph{font:24px Menlo;color:var(--accent)}.story{max-width:730px;margin-bottom:30px}.story a,.feature a{border-bottom:1px solid}.new{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:42px}.new img{aspect-ratio:1.55;margin-bottom:12px}.new b{font-size:18px}.new i{float:right}.new p{font-size:14px;color:#495e70}.cluster{justify-content:flex-start;gap:10px;flex-wrap:wrap}input{margin-left:auto;padding:9px 4px;border:none;border-bottom:1px solid var(--rule);background:none;border-radius:0;font-size:14px}.cluster button{font-size:13px;padding:6px 13px;border-radius:30px}.cluster button[aria-pressed=true]{background:var(--blue);color:white}#list{margin-top:22px}.row{display:grid;grid-template-columns:25% 1fr auto;align-items:center;gap:24px;border-top:1px solid var(--rule);padding:16px 0}.row p{font-size:14px;color:#495e70}.row a{font-size:13px}.row b{letter-spacing:-.3px}.row a+a{margin-left:18px}footer{padding:22px 0 40px;border-top:1px solid}
+@media(max-width:800px){body{width:89%}nav{height:65px;gap:16px;font-size:13px}nav a+a{margin:0}nav a:first-child{font-size:19px;gap:5px}svg{width:28px}header{display:block;padding:40px 0 26px}header p{font-size:15px}h1{font-size:112px}header a{margin:18px 0 6px}figure{margin:6px -4% 0}figcaption.mono{font-size:10px}.section{margin-bottom:20px}.section small{display:block;margin:0;font-size:10px}h2{font-size:25px}.pair,.new{grid-template-columns:1fr;gap:26px}.bar{margin-top:10px}h3{font-size:21px}.feature{display:block}.glyph{display:none}.feature a{display:inline-block;margin-top:10px}section{padding:24px 0 39px}.cluster{gap:2px}.cluster button{padding:6px 9px}input{width:100%;margin-top:10px}.row{grid-template-columns:1fr auto;gap:5px}.row p{grid-column:1/-1;grid-row:2}.row a+a{margin-left:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.pair{display:grid;grid-template-columns:100%;gap:38px}
+article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;--tone:#385c78}
+article+article{--tone:#99576b}article:first-child .workflow{grid-area:1/1}
+.copy{min-width:0}.copy h3{color:var(--tone);font-size:32px}.bar{margin:0 0 4px}
+strong{font-size:clamp(19px,1.8vw,26px);font-weight:500}
+.steps{display:flex;margin:24px 0 12px;gap:10px}
+.steps button{position:relative;flex:1;border-bottom:2px solid var(--rule);padding:8px 0;font-size:14px}
+.steps button[aria-pressed=true]{font-weight:bold;color:var(--tone)}
+.steps button[aria-pressed=true]:after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:currentColor;transform-origin:left;animation:fill 3.6s linear}
+.copy p{min-height:3.6em;line-height:1.8}
+.manual .steps button:after{animation:none!important}@keyframes fill{from{transform:scaleX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes drift{to{transform:translate(-12%,22%)}}
+figure{isolation:isolate}.sun{position:absolute;left:56.11%;top:8%;width:22.22%;aspect-ratio:1;border-radius:50%;background:linear-gradient(var(--lotus),#f1dadd);z-index:-1;animation:drift 5s ease-in-out infinite alternate}
+header>div{animation:rise .85s ease-out}
+@media(max-width:800px){article{display:flex;flex-direction:column;gap:12px}.copy{width:100%}.copy h3{font-size:26px}.steps{margin:10px 0}.pair{gap:32px}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important}}
+.zoom{padding:0;width:100%;cursor:zoom-in}.pair .zoom img{aspect-ratio:auto}dialog{width:min(96vw,1100px);padding:0;border:none;background:transparent}dialog::backdrop{background:#10273bd9}dialog button{float:right;color:white;font-size:16px}dialog img{max-height:85vh;object-fit:contain;cursor:zoom-out}
+.workflow{width:100%}.key{display:flex;justify-content:space-between;font-size:clamp(11px,1vw,14px);margin-top:7px}.key span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#549877;margin-right:5px}.key span:nth-child(2):before{background:#648be2}.key span:last-child:before{background:#999fa6}.zoom{display:block}
+canvas{touch-action:pan-y;cursor:grab;aspect-ratio:5/3;height:auto}canvas:active{cursor:grabbing}
+header{padding:12px 0 26px;min-height:0}.hint{display:block;font-size:13px;color:var(--blue);margin-top:25px}.hint:before{content:"↔　"}
+figcaption{gap:6px;padding:0 2%}.modes{display:flex;margin-left:auto;margin-right:10px;background:#e6ecef;border-radius:25px;padding:3px}figcaption button{font:13px/1.6 inherit;font-size:13px;padding:6px 10px;border-radius:20px}.modes button[aria-pressed=true]{background:#385c78;color:white}
+.run{margin-top:12px;border:1px solid var(--tone);color:var(--tone);padding:8px 17px;border-radius:30px;font-size:14px}
+.run:hover,.run[aria-pressed=true]{background:var(--tone);color:white}
+.workflow .zoom{position:relative}.track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.playing .track{display:block}.track path{fill:none;stroke:#ffb4cb;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 11;animation:pass 1s linear infinite}.track rect{fill:#f7afc526;stroke:#ffc6d7;stroke-width:3}
+@keyframes pass{to{stroke-dashoffset:-42}}
+@media(max-width:800px){.hint{display:inline;margin-left:14px;font-size:11px}header{padding:35px 0 25px}figcaption{gap:2px}.modes{margin-right:2px}figcaption button{padding:6px;font-size:12px}#fig{letter-spacing:0;font-size:10px}.modes button{padding:6px 8px}}
+.hill,.zoom img{height:auto}.track{display:block}.track path{display:none}.track path.live{display:block;stroke:#ffc3d0;stroke-width:4;stroke-dasharray:9 16;animation:none}
+.playing .track path.live{animation:stream 1.35s linear infinite}
+@keyframes stream{to{stroke-dashoffset:-100}}
+.track rect{fill:none;stroke:none}.track .now{stroke:#f6afbe;fill:#e893ae26}.track .done{stroke:#76c8b4;fill:#85ceb011}
+.key span:nth-child(2):before{background:#df8da4}.workflow{max-width:490px;justify-self:center}.workflow .zoom{display:block;line-height:0}
+#apps,#source,#agents{scroll-margin-top:14px}#work h3{margin:24px 0 18px}#work h3 small{color:var(--accent)}
+.app img{height:auto;object-fit:cover;transition:transform .25s}.app a:hover img{transform:translateY(-3px)}.app>a:last-child{font-size:13px;color:var(--blue)}.app i{font-size:14px}.app p{margin:4px 0}
+#empty{padding:22px}#reset{color:var(--accent)}
+@media(max-width:800px){nav{gap:10px}nav a:first-child{font-size:17px}header a{font-size:13px}header a i{margin-left:5px}.new{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.new b{font-size:15px}.app i{font-size:11px}.app p{font-size:12px}.row{display:block}.row p{margin:6px 0}.row span{display:flex;flex-wrap:wrap}.workflow{margin:auto}.section small{letter-spacing:0}.copy p{min-height:5.2em}}
+</style>
+<nav id="top"><a href="#top"><svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 26 12 5 16 22 25 5 30 26"/><path stroke="var(--lotus)" d="M35 24h5"/></svg>mizy</a><a href="#apps">应用</a><a href="#agents">智能体</a><a href="#source">开源</a><a href="https://github.com/mizy">GitHub ↗</a></nav>
+<header><div><small>GRAPHICS　/　AI　/　MAKING</small><h1>mizy<i>.</i></h1><p>我写渲染引擎，也做 AI 智能体。<br>有时也把屏幕里的模型打印成手边的日用品。</p><a href="#apps">打开应用目录<i>↓</i></a>　<a href="#agents">看工作流<i>↓</i></a></div>
+<figure><img class="hill" width="1450" height="870" src="assets/mountain.webp" alt="蓝山粉日，云雾与飞鸟" fetchpriority="high"></figure></header>
+<section id="agents"><div class="section"><h2>我的智能体工具箱 <small>AGENT SYSTEMS</small></h2><i>01 / 02</i></div>
+<div class="pair"><article><div class="copy"><div class="bar"><h3>CAH</h3><small>闭源 · 工作流示例</small></div><strong>用工作流让多个智能体分工协作</strong><div class="steps"><button>并行制作</button><button>验收返工</button><button>交付归档</button></div><p></p><button class="run" aria-pressed="false">▶　演示工作流</button></div><div class="workflow"><button class="zoom" aria-label="放大 CAH 截图"><img loading="lazy" src="assets/workflow.webp" width="1580" height="1854" alt="主页改版工作流，三路并行、双端验收、退回修改、交付归档"><svg class="track" aria-hidden="true" viewBox="0 0 895 1050"><g transform="translate(77.5 134.25)"><path pathLength="100" d="M110 64 T 110 72C110 85 110 143 110 156 T 110 164 "/><path pathLength="100" d="M110 64 T 110 72C110 132.30812543175227 370 95.69187456824774 370 156 T 370 164 "/><path pathLength="100" d="M110 64 T 110 72C110.00000000000001 195.68523075880606 630 32.31476924119394 630 156 T 630 164 "/><path pathLength="100" d="M110 228 T 110 236C110 296.3081254317523 370 259.6918745682477 370 320 T 370 328 "/><path pathLength="100" d="M370 228 T 370 236C370 249 370 307 370 320 T 370 328 "/><path pathLength="100" d="M630 228 T 630 236C630 296.3081254317523 370 259.6918745682477 370 320 T 370 328 "/><path pathLength="100" d="M370 392 T 370 400C370 413 370 471 370 484 T 370 492 "/><path pathLength="100" d="M370 556 T 370 564C370 577 370 635 370 648 T 370 656 "/><path pathLength="100" d="M480 524 T 488 524C521 524 521 360 488 360 T 480 360 "/><path pathLength="100" d="M370 720 T 370 728C370 741 370 799 370 812 T 370 820 "/><path pathLength="100" d="M370 720 T 370 728C370 788.3081254317523 630 751.6918745682477 630 812 T 630 820 "/><rect x="0" y="0" width="220" height="64" rx="8"/><rect x="0" y="164" width="220" height="64" rx="8"/><rect x="260" y="164" width="220" height="64" rx="8"/><rect x="520" y="164" width="220" height="64" rx="8"/><rect x="260" y="328" width="220" height="64" rx="8"/><rect x="260" y="492" width="220" height="64" rx="8"/><rect x="260" y="656" width="220" height="64" rx="8"/><rect x="260" y="820" width="220" height="64" rx="8"/><rect x="520" y="820" width="220" height="64" rx="8"/></g></svg></button><div class="key"><span>已完成</span><span>进行中</span><span>待执行</span></div></div></article><article><div class="copy"><div class="bar"><h3>Nano Agent</h3><small>闭源 · TUI 对话</small></div><strong>用自己的话提需求，随时接着做</strong><div class="steps"><button data-tip="我问「怎么让山水动起来，又不打扰阅读？」它建议让云雾慢慢飘，避开文字。">直接对话</button><button data-tip="我说「试试这个方案」。它就能改好页面，检查效果，再告诉我改了哪里。">动手修改</button><button data-tip="下次说「让云雾再慢一点」，恢复上次对话就能接着改，不用重讲需求。">继续对话</button></div><p></p></div><button class="zoom" aria-label="放大 Nano Agent 截图"><img loading="lazy" src="assets/nano.webp" width="1580" height="679" alt="Nano Agent 对话，建议让云雾缓慢漂移，动效避开文字区域"></button></article></div><div class="feature"><span class="glyph">{+}</span><div><b>Magpie Agent <i>·</i> Nano Agent 插件</b><p>把 Magpie 的模型同步、账号路由和 Library 接入 Nano Agent。</p></div><a href="https://github.com/mizy/magpie-agent-nano-agent">开源插件 ↗</a></div></section>
+<section id="work"><span id="projects"></span><div class="section"><h2>应用与开源项目 <small>PROJECT INDEX</small></h2><i>02 / 02</i></div>
+<p class="story">我从 <a href="https://github.com/mizy/MiniGL">MiniGL</a> 开始用 WebGL 做 2D 渲染，给 DragonBones 接上骨骼和网格动画。后来写了 WebGPU 引擎 miniGPU，做起了浏览器里的 3D 查看器。现在，我也给自己的模型做网格、跑仿真，再把它们打印出来。</p>
+<div id="apps"><div class="cluster" id="filters"><input type="search" aria-label="搜索项目" placeholder="搜索应用、项目…"></div>
+<div><h3>在线应用 <small>09</small></h3><div class="new"></div></div>
+</div><div id="source"><h3>开源项目与演示 <small>16</small></h3><div id="list"></div></div><div id="empty" hidden>没有找到项目。<button id="reset">清空筛选 ×</button></div></section><footer><span>© 2026 mizy</span><a href="#apps">全部应用</a><a href="#top">回到顶部 ↑</a></footer>
+<script src="assets/directory.js"></script><script>
+const quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
+document.querySelectorAll('article').forEach((el,k)=>{
+ const buttons=[...el.querySelectorAll('.steps button')],desc=el.querySelector('p')
+ let n=0,timer,manual=false,seen=false
+ function show(i){
+ buttons[n].removeAttribute("aria-pressed");void buttons[n].offsetWidth;n=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));desc.textContent=buttons[i].dataset.tip
+ if(!quiet)desc.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],380)
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{el.classList.add('manual');manual=true;clearInterval(timer);show(i);b.style.setProperty('border-color','var(--tone)');buttons.filter(a=>a!==b).forEach(a=>a.style.borderColor='')})
+ if(!k){
+ const run=el.querySelector('.run'),paths=el.querySelectorAll('.track path'),nodes=el.querySelectorAll('.track rect')
+ const stages=[
+ [0,[0,1,2],[0],'拆解需求，把界面、文案和插图分给三个智能体。'],
+ [0,[3,4,5],[1,2,3],'三路并行制作，各自交付后再合并成一个页面。'],
+ [1,[6],[4],'把初版送到手机和桌面检查，发现手机上的按钮挤在了一起。'],
+ [1,[8],[5],'验收未通过。带着具体问题退回修改，保留已完成的设计和文案。'],
+ [1,[6],[4],'调整按钮间距，重新提交双端验收。'],
+ [2,[7],[5],'复查通过，把预览发回飞书，等待确认。'],
+ [2,[9,10],[6],'交付后同时生成检查报告、归档本次成果。'],
+ [2,[],[7,8],'9 个节点全部完成，经历 1 次返工。预览、报告和归档已就绪。']]
+ let step=0,playing=false,clock
+ const draw=i=>{
+ step=i;let [tab,edges,current,tip]=stages[i]
+ desc.textContent=tip
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',tab===j))
+ paths.forEach((p,j)=>p.classList.toggle('live',edges.includes(j)))
+ nodes.forEach((r,j)=>r.setAttribute('class',i===7?'done':current.includes(j)?'now':j<current[0]?'done':''))
+ }
+ function pause(){clearTimeout(clock);playing=false;run.setAttribute('aria-pressed','false');run.textContent=step===7?'↻　重新演示':'▶　继续演示';el.classList.remove('playing')}
+ function next(){draw(step);if(step===7)return pause();clock=setTimeout(()=>{step++;next()},2050)}
+ run.onclick=()=>{if(playing)return pause();if(step===7)step=0;playing=true;el.classList.add('playing');run.setAttribute('aria-pressed','true');run.textContent='Ⅱ　暂停演示';next()}
+ buttons.forEach((b,i)=>b.onclick=()=>{draw([0,3,6][i]);pause()})
+ draw(0)
+ new IntersectionObserver(([e])=>{if(!e.isIntersecting&&playing)pause()}).observe(el)
+ return
+ }
+ show(0)
+ if(!quiet)new IntersectionObserver(([e])=>{
+ clearInterval(timer)
+ if(!e.isIntersecting||manual)return
+ if(!seen)el.animate([{opacity:0,transform:'translateX('+(k?24:-24)+'px)'},{opacity:1,transform:'none'}],650)
+ seen=true;show(n);timer=setInterval(()=>show((n+1)%3),3600)
+ },{threshold:.25}).observe(el)
+})
+</script><dialog aria-label="截图预览"><button>关闭 ×</button><img alt=""></dialog><script>
+const viewer=document.querySelector('dialog')
+document.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{const img=viewer.querySelector('img');img.src=b.firstChild.src;img.alt=b.firstChild.alt;viewer.showModal()})
+viewer.onclick=()=>viewer.close()
+</script></html>
