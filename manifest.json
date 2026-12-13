@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "mizy · 个人主页",
-  "short_name": "mizy",
-  "description": "mizy 的个人主页、代表性作品和项目目录。",
+  "name": "Mizy · 个人主页",
+  "short_name": "Mizy",
+  "description": "Mizy 的个人主页、代表性作品和项目目录。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "/",
@@ -14,8 +14,8 @@
     "browser"
   ],
   "orientation": "any",
-  "background_color": "#f6f7f7",
-  "theme_color": "#f6f7f7",
+  "background_color": "#f8f8f6",
+  "theme_color": "#f8f8f6",
   "categories": [
     "developer",
     "productivity",
@@ -23,19 +23,19 @@
   ],
   "icons": [
     {
-      "src": "/assets/icons/icon-192.png",
+      "src": "/assets/icons/mizy-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/icon-512.png",
+      "src": "/assets/icons/mizy-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icons/icon-maskable-512.png",
+      "src": "/assets/icons/mizy-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -48,7 +48,7 @@
       "url": "/mz-3d-print/",
       "icons": [
         {
-          "src": "/assets/icons/icon-192.png",
+          "src": "/assets/icons/mizy-192.png",
           "sizes": "192x192"
         }
       ]

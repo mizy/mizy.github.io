@@ -1,7 +1,7 @@
 'use strict';
 
 // Cache version. Bump this string whenever shell files or the offline page change.
-const CACHE_VERSION = 'v13-light';
+const CACHE_VERSION = 'v14-misty-ink';
 const SHELL_CACHE = `mizy-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 
@@ -9,9 +9,10 @@ const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 const SHELL_URLS = [
   '/',
   '/assets/badminton-web.webp',
-  '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
-  '/assets/mountain.webp',
+  '/assets/icons/mizy-192.png',
+  '/assets/icons/mizy-512.png',
+  '/assets/icons/mizy-180.png',
+  '/assets/icons/mizy-maskable-512.png',
   '/assets/mz-3d-print.webp',
   '/assets/mz-3d-viewer.webp',
   '/assets/mz-avatar-workbench.webp',
@@ -26,7 +27,8 @@ const SHELL_URLS = [
   '/index.html',
   '/manifest.json',
   '/offline.html',
-  '/assets/directory.js',
+  '/assets/gallery.js',
+  '/assets/ink.js',
 ];
 
 const DOWNLOAD_EXTENSIONS = ['.3mf', '.stl', '.step', '.stp', '.glb'];
