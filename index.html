@@ -1,4 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/assets/icons/mizy-192.png"><link rel="apple-touch-icon" href="/assets/icons/mizy-180.png"><meta name="theme-color" content="#f8f8f6"><script defer src="/assets/pwa.js"></script><title>Mizy · 挥毫</title>
+<link rel="stylesheet" href="assets/avatar-guide.css">
+<script type="importmap">
+{"imports":{"three":"./assets/avatar/vendor/three/build/three.module.js","three/addons/":"./assets/avatar/vendor/three/examples/jsm/"}}
+</script>
+<script defer src="assets/avatar-guide.js"></script>
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#f8f8f6;color:#213e55;font:16px/1.8 -apple-system,"PingFang SC",sans-serif;--pink:#a25f74;--rule:#ccd7de;--ink:#315571;--paper:#f8f8f6}a,button{font:inherit;cursor:pointer;color:inherit;text-decoration:none;border:0;background:none;padding:0;transition:.28s}button:active{scale:.96}a:hover,button:hover{color:var(--pink)}button:focus-visible,a:focus-visible{outline:2px solid #ab586d;outline-offset:3px}
 main,nav,footer{max-width:1190px;width:88%;margin:auto}aside{position:sticky;top:0;z-index:8;transition:.35s}aside.scrolled{background:#f8f8f6ea;backdrop-filter:blur(16px);box-shadow:0 1px #223f5515}nav,footer,.bar,.actions,.switch,.controls{display:flex;align-items:center;gap:24px}nav{height:74px;border-bottom:1px solid var(--rule);font-size:14px}.logo{margin-right:auto;display:flex;gap:9px;font-size:23px;letter-spacing:-1px;font-weight:700}.logo svg{width:38px}.logo:hover svg{rotate:-8deg}.logo svg{transition:.4s}
@@ -38,6 +43,14 @@ header>div>.kicker.writing{opacity:0;transform:translateY(-5px);pointer-events:n
 <footer><span>© 2026 mizy</span><a href="https://github.com/mizy">GitHub ↗</a><a href="#home">回到顶部 ↑</a></footer></main>
 <dialog><div class="bar"><h2></h2><button class="close" aria-label="关闭详情">×</button></div><div id="detail"></div></dialog>
 <template id="diagram"><svg class="track" aria-hidden="true" viewBox="0 0 895 1050"><g transform="translate(77.5 134.25)"><path pathLength="100" d="M110 64 T 110 72C110 85 110 143 110 156 T 110 164 "/><path pathLength="100" d="M110 64 T 110 72C110 132.30812543175227 370 95.69187456824774 370 156 T 370 164 "/><path pathLength="100" d="M110 64 T 110 72C110.00000000000001 195.68523075880606 630 32.31476924119394 630 156 T 630 164 "/><path pathLength="100" d="M110 228 T 110 236C110 296.3081254317523 370 259.6918745682477 370 320 T 370 328 "/><path pathLength="100" d="M370 228 T 370 236C370 249 370 307 370 320 T 370 328 "/><path pathLength="100" d="M630 228 T 630 236C630 296.3081254317523 370 259.6918745682477 370 320 T 370 328 "/><path pathLength="100" d="M370 392 T 370 400C370 413 370 471 370 484 T 370 492 "/><path pathLength="100" d="M370 556 T 370 564C370 577 370 635 370 648 T 370 656 "/><path pathLength="100" d="M480 524 T 488 524C521 524 521 360 488 360 T 480 360 "/><path pathLength="100" d="M370 720 T 370 728C370 741 370 799 370 812 T 370 820 "/><path pathLength="100" d="M370 720 T 370 728C370 788.3081254317523 630 751.6918745682477 630 812 T 630 820 "/><rect x="0" y="0" width="220" height="64" rx="8"/><rect x="0" y="164" width="220" height="64" rx="8"/><rect x="260" y="164" width="220" height="64" rx="8"/><rect x="520" y="164" width="220" height="64" rx="8"/><rect x="260" y="328" width="220" height="64" rx="8"/><rect x="260" y="492" width="220" height="64" rx="8"/><rect x="260" y="656" width="220" height="64" rx="8"/><rect x="260" y="820" width="220" height="64" rx="8"/><rect x="520" y="820" width="220" height="64" rx="8"/></g></svg></template>
+<div role="complementary" id="avatar-guide" aria-label="数字人" hidden>
+  <button id="avatar-trigger" class="avatar-stage" type="button" aria-label="和数字人打个招呼">
+    <img src="assets/avatar/guide.webp" width="192" height="208" alt="" decoding="async" fetchpriority="low">
+    <canvas id="avatar-canvas" aria-hidden="true"></canvas>
+  </button>
+  <p id="avatar-load-status" class="avatar-load-status" role="status" aria-atomic="true"></p>
+  <p id="avatar-reply" class="avatar-bubble" role="status" aria-live="polite" aria-atomic="true"></p>
+</div>
 <script src="assets/gallery.js"></script>
 <script src="assets/ink.js"></script>
 </html>

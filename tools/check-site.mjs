@@ -15,6 +15,13 @@ const exists = (relative) => fs.existsSync(path.join(ROOT, relative));
 
 function checkHomepageLinks() {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  for (const entry of ['id="avatar-guide"', 'id="avatar-trigger"', 'id="avatar-canvas"',
+    'id="avatar-load-status"', 'id="avatar-reply"', 'type="importmap"', 'assets/avatar-guide.css', 'assets/avatar-guide.js']) {
+    if (!html.includes(entry)) fail(`Homepage avatar is missing ${entry}`);
+  }
+  for (const file of ['assets/avatar/actor.mjs', 'assets/avatar/guide-expressions.glb']) {
+    if (!exists(file)) fail(`Missing avatar asset: ${file}`);
+  }
   const refs = new Set();
   for (const match of html.matchAll(/(?:href|src)="([^"#?]+)"/g)) {
     const ref = match[1];

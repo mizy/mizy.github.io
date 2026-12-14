@@ -1,13 +1,16 @@
 'use strict';
 
 // Cache version. Bump this string whenever shell files or the offline page change.
-const CACHE_VERSION = 'v14-misty-ink';
+const CACHE_VERSION = 'v15-avatar';
 const SHELL_CACHE = `mizy-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `mizy-runtime-${CACHE_VERSION}`;
 
 // Pages and code needed to open the site offline. Downloads are excluded on purpose.
 const SHELL_URLS = [
   '/',
+  '/assets/avatar-guide.css',
+  '/assets/avatar-guide.js',
+  '/assets/avatar/guide.webp',
   '/assets/badminton-web.webp',
   '/assets/icons/mizy-192.png',
   '/assets/icons/mizy-512.png',
