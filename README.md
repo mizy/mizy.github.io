@@ -4,10 +4,10 @@ Static GitHub Pages project directory. The homepage introduces mizy through evid
 
 ## Maintain the directory
 
-- Add or update apps in `assets/projects.js`. Keep each destination verified and public.
-- `PROJECTS` contains ready-to-open apps and creative collections. `SOURCE_PROJECTS` contains tools and earlier open-source projects, including source-only work.
-- Use a working Pages URL for an app. Link source-only projects to their actual repository, never an invented app route.
-- Use the public handle mizy; do not add legal name, contact details, or employer information without separate approval. Do not import private repository content or history into this public homepage.
+- Add or update apps in `assets/gallery.js` (the homepage's current data + renderer). `assets/projects.js` remains as legacy data for the older directory renderer; keep both in sync when an item is shared.
+- Add public apps with a verified Pages URL. Public source projects may link to their repository. A private or closed-source project can remain as a capability case study only when its entry is marked `private: true`, its category says `私有项目` / `闭源项目`, and no repository or source link is rendered.
+- Use a working Pages URL for an app, never an invented route. Never publish a link to a private repository. `PROJECTS` contains ready-to-open apps and creative collections; `SOURCE_PROJECTS` contains earlier projects, including source-only work. Any private/closed-source entry there must also be marked `private: true` and rendered without a repository link.
+- Keep the public handle mizy; do not add legal name, contact details, or employer information without separate approval. Do not import private repository content or history into this public homepage.
 - New apps can live at their own repository Pages URL. No homepage router or build step is needed.
 - The 3D print archive (`/mz-3d-print/`) is published by its own repository, `mizy/mz-3d-print`. This repo only links to it and keeps a copy of its preview thumbnail; never re-add an `mz-3d-print/` directory here.
 
@@ -15,11 +15,13 @@ Preview with a static HTTP server. Test desktop and mobile, search, category fil
 
 ## DOM-first homepage
 
-The root page is semantic HTML: real headings, links, articles, search and filter controls. All content and navigation work without WebGPU. `assets/projects.js` contains verified public applications and source-only projects; do not invent a Pages route for a source project.
+The root page is semantic HTML: real headings, links, articles, search and filter controls. All content and navigation work without WebGPU. `assets/gallery.js` is the current gallery data source; `assets/projects.js` is retained for the older directory renderer. Do not invent a Pages route for a source project.
 
-Application cards use verified screenshots captured from their public interfaces in clean browser contexts. The 3D printing card uses a privacy-safe model preview. Cards in the full directory have equal layout prominence and standard HTML links. Featured works are intentionally curated above it. No decorative 3D or GPU effects are used where they do not help identify the project.
+Application cards use verified screenshots captured from their public interfaces in clean browser contexts. The retire-sim cover must show the current pixel-town game, not the retired slider form; the 3D viewer cover must show the current build with a loaded model, not an empty or loading viewport. The 3D printing card uses a privacy-safe model preview. Cards in the full directory have equal layout prominence and standard HTML links. Featured works are intentionally curated above it. No decorative 3D or GPU effects are used where they do not help identify the project.
 
-Historical descriptions were checked against the public mizy profile README history and project READMEs. The original MiniGL/DragonBones introduction is preserved in natural Chinese; no profile statistics, private project names or personal identity details are imported.
+Historical descriptions were checked against the public mizy profile README history and project READMEs. The original MiniGL/DragonBones introduction is preserved in natural Chinese; no profile statistics or personal identity details are imported. A private project may be named only when it is explicitly marked `私有项目` / `闭源项目`, with no public source link.
+
+`CAE Toolkit` is currently a private repository. It stays listed for the capability description, marked as `私有项目`, and must not link to `github.com/mizy/cae-toolkit`.
 
 ## PWA / 离线
 

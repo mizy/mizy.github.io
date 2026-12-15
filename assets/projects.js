@@ -1,4 +1,5 @@
-// Only list public projects with verified destinations. Add new apps here.
+// Only list public projects with verified destinations. Mark any intentionally
+// retained private case study with private:true; renderers must not link its source.
 window.PROJECTS = [
  {name:'SimSketch',category:'工具',description:'在画布上为仿真图片添加约束、载荷和文字，支持图层与本地保存。',url:'/sim-sketch/',kind:'WEB APP',icon:'layers',color:'#303864',ink:'#c7cdf8'},
  {name:'3D 查看器',category:'工具',description:'在浏览器里查看本地 3D 文件，支持 STL、OBJ、glTF、3MF 与 STEP。',url:'/mz-3d-viewer/',kind:'WEB APP',icon:'cube',color:'#27352e',ink:'#bed6ad'},
@@ -26,7 +27,7 @@ window.SOURCE_PROJECTS = [
 {name:'MMEditor',group:'编辑器',description:'基于 SVG 的流程图编辑器。',repo:'MMEditor',demo:'/MMEditor/'},
 {name:'OREditor',group:'编辑器',description:'基于 SVG 的富文本编辑器，探索不同于常规 DOM 排版的渲染方式。',repo:'OREditor',demo:'/OREditor/'},
 {name:'re-my-mind',group:'编辑器',description:'用于生成和渲染思维导图的 JavaScript 库。',repo:'re-my-mind',demo:'/re-my-mind/'},
-{name:'cad-surface-mesher',group:'源码工具',description:'CAD 与网格处理工具集：曲面三角化、水密外壳修复、网格审计和车辆几何相似度分析。',repo:'cad-surface-mesher'},
+{name:'cad-surface-mesher',group:'私有项目',private:true,description:'CAD 与网格处理工具集：曲面三角化、水密外壳修复、网格审计和车辆几何相似度分析。',repo:'cad-surface-mesher'},
 {name:'fund-analyzer',group:'命令行工具',description:'基金数据分析工具，支持多维评分、批量对比、持仓分析与回测。',repo:'fund-analyzer'},
 {name:'dark-isle',group:'游戏引擎',description:'基于 Phaser 3 和 TypeScript 的 2.5D 等距游戏引擎。',repo:'dark-isle'},
 {name:'react-virtual-table',group:'组件',description:'支持虚拟加载和表头缩放的表格组件。',repo:'react-virtual-table',demo:'/react-virtual-table/'},

@@ -47,6 +47,52 @@ function checkThumbnails() {
   }
 }
 
+// 当前主页由 gallery.js 渲染。私有项目可以保留为能力案例，但必须明确标注且绝不生成源码链接。
+function checkGallery() {
+  const source = fs.readFileSync(path.join(ROOT, 'assets/gallery.js'), 'utf8');
+  const match = source.match(/const items=(\[.*\]),images=(\{.*\}),stages=/);
+  if (!match) {
+    fail('gallery.js data could not be parsed');
+    return;
+  }
+
+  let items;
+  let images;
+  try {
+    items = JSON.parse(match[1]);
+    images = JSON.parse(match[2]);
+  } catch (error) {
+    fail(`gallery.js data is not valid JSON: ${error instanceof Error ? error.message : error}`);
+    return;
+  }
+
+  const cae = items.find((item) => item.name === 'CAE Toolkit');
+  if (!cae) {
+    fail('CAE Toolkit must remain visible in the gallery');
+  } else {
+    if (cae.private !== true) fail('CAE Toolkit must be marked private');
+    if (!/(私有|闭源)/.test(cae.group || '')) {
+      fail('CAE Toolkit must be grouped as 私有项目 / 闭源项目');
+    }
+  }
+
+  for (const [repo, image] of Object.entries(images)) {
+    if (!exists(image)) fail(`gallery image for ${repo} is missing: ${image}`);
+  }
+
+  if (!/const showSource=.*!p\.private/.test(source)) {
+    fail('gallery.js must not generate source links for private projects');
+  }
+
+  const privateCaeLink = /github\.com\/mizy\/cae-toolkit/i;
+  for (const file of ['index.html', 'assets/gallery.js', 'assets/directory.js', 'assets/projects.js', 'assets/home.js']) {
+    if (!exists(file)) continue;
+    if (privateCaeLink.test(fs.readFileSync(path.join(ROOT, file), 'utf8'))) {
+      fail(`${file} exposes a private cae-toolkit repository link`);
+    }
+  }
+}
+
 function checkManifest() {
   const manifest = readJson(path.join(ROOT, 'manifest.json'));
   for (const key of ['name', 'short_name', 'start_url', 'scope', 'display']) {
@@ -82,6 +128,7 @@ function checkPrintArchiveAbsent() {
 
 checkHomepageLinks();
 checkThumbnails();
+checkGallery();
 checkManifest();
 checkServiceWorker();
 checkPrintArchiveAbsent();
