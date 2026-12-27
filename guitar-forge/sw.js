@@ -1,11 +1,1 @@
-const files=["./","index.html","app.js","manifest.webmanifest","192.png","512.png"],version="50efe6ff65be";
-const prefix='guitar-forge-',name=prefix+version
-const urls=files.map(f=>new URL(f,self.registration.scope).href)
-self.oninstall=e=>e.waitUntil(caches.open(name).then(c=>c.addAll(urls)))
-self.onactivate=e=>e.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==name)await caches.delete(key)
- await self.clients.claim()
-})())
-self.onfetch=e=>{
- if(e.request.method==='GET'&&urls.includes(e.request.url))e.respondWith(caches.open(name).then(async c=>await c.match(e.request)||fetch(e.request)))
-}
+"use strict";(()=>{var r=["./","192.png","512.png","app.css","app.js","capture.js","engine_bg.wasm","index.html","inference.js","licenses.txt","manifest.webmanifest","mark.svg","ort-wasm-simd-threaded.asyncify.wasm","worker.js"];var o="guitar-forge-",n=o+"b78d77d3eec1dd5b",i=self.registration.scope,d=new Set(r.map(e=>new URL(e,i).href));self.addEventListener("install",e=>e.waitUntil((async()=>{await(await caches.open(n)).addAll([...d].map(s=>new Request(s,{cache:"reload"}))),await self.skipWaiting()})()));self.addEventListener("activate",e=>e.waitUntil((async()=>{for(let t of await caches.keys())t.startsWith(o)&&t!==n&&await caches.delete(t);await self.clients.claim()})()));self.addEventListener("fetch",e=>{let{method:t,url:s,mode:f}=e.request;if(t!=="GET"||!s.startsWith(i))return;let a=new URL(s),c=f==="navigate"?i:a.origin+a.pathname;d.has(c)&&e.respondWith((async()=>await(await caches.open(n)).match(c)??fetch(e.request))())});})();
